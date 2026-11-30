@@ -114,40 +114,16 @@
   .map-badge i{width:5px;height:5px;border-radius:50%;background:var(--green)}
   .map{position:relative;border-radius:22px;overflow:hidden;background:#f6f2e8;isolation:isolate}
   .map img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-  .pin{
-    position:absolute;transform:translate(-50%,-50%);
-    width:36px;height:36px;border-radius:50%;
-    background:rgba(255,255,255,.95);
-    border:1px solid rgba(20,18,12,.08);
-    box-shadow:0 10px 20px -10px rgba(20,18,12,.65), 0 2px 6px -2px rgba(20,18,12,.25);
-    display:grid;place-items:center;font-size:17px;line-height:1;
-    transition:transform .16s ease, box-shadow .16s ease;z-index:2;
+  /* 그림 위에는 아무것도 그리지 않는다 — 방 클릭은 보이지 않는 반쪽 영역이 맡는다 */
+  .map-hit{
+    position:absolute;top:0;bottom:0;width:50%;margin:0;padding:0;border:0;
+    background:transparent;cursor:pointer;z-index:2;
+    -webkit-tap-highlight-color:transparent;appearance:none;
   }
-  .pin::before{
-    content:"";position:absolute;inset:-7px;border-radius:50%;
-    border:1px solid rgba(20,18,12,.16);animation:pulse 3.2s ease-out infinite;
-  }
-  .pin::after{
-    content:attr(data-label);
-    position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);
-    font-size:10px;font-weight:800;letter-spacing:-.01em;color:#23211c;
-    background:rgba(255,255,255,.95);border:1px solid rgba(20,18,12,.07);
-    padding:3px 8px;border-radius:999px;white-space:nowrap;
-    box-shadow:0 4px 10px -6px rgba(20,18,12,.5);
-  }
-  .pin:hover{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 14px 26px -12px rgba(20,18,12,.7)}
-  .pin:focus-visible{outline:3px solid rgba(11,11,12,.85);outline-offset:3px}
-  .pin .no{
-    position:absolute;top:-5px;right:-6px;width:15px;height:15px;border-radius:50%;
-    background:var(--ink);color:#fff;font-size:8.5px;font-weight:800;display:grid;place-items:center;
-    letter-spacing:0;
-  }
-  @keyframes pulse{
-    0%{transform:scale(.86);opacity:.9}
-    70%{transform:scale(1.28);opacity:0}
-    100%{transform:scale(1.28);opacity:0}
-  }
-  @media (prefers-reduced-motion:reduce){ .pin::before{animation:none} html{scroll-behavior:auto} }
+  .map-hit.left{left:0;border-radius:22px 0 0 22px}
+  .map-hit.right{right:0;border-radius:0 22px 22px 0}
+  .map-hit:focus-visible{outline:3px solid rgba(11,11,12,.85);outline-offset:-3px;border-radius:22px}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 
   .say{
     display:flex;align-items:center;gap:10px;margin:12px 4px 0;
@@ -177,7 +153,6 @@
   }
   .chip .em{display:inline-flex;line-height:0}
   .chip .em svg{width:15px;height:15px}
-  .pin svg{width:19px;height:19px;display:block}
   .rc-em svg{width:17px;height:17px}
   .sh-em svg{width:25px;height:25px}
   .sum svg{width:14px;height:14px;vertical-align:-2px}
@@ -193,8 +168,6 @@
     .chip .em{font-size:13px}
     .chip small{display:none}
     .map-card{padding:10px;border-radius:24px}
-    .pin{width:31px;height:31px;font-size:15px}
-    .pin::after{font-size:9px;padding:2.5px 6px;top:calc(100% + 5px)}
     .map-head{padding:0 2px 9px}
     .map-sub{display:none}
     .say{margin:9px 0 0;padding:6px 7px 6px 9px}
@@ -474,7 +447,7 @@
     <div>
       <p class="eyebrow">Kim Jaehee · Room 302</p>
       <h1>두 개의 방에<br><span class="hl">하루가</span> 나뉘어 있어요.</h1>
-      <p class="lede">지도 위 핀을 누르거나 아래 방 버튼을 누르면 그 방의 서랍이 열립니다. 비서실엔 흰 강아지, 게임방엔 올블랙 강아지가 한 마리씩 상주 중이에요.</p>
+      <p class="lede">그림 왼쪽(비서실)이나 오른쪽(게임방)을 누르면 그 방의 서랍이 열립니다. 비서실엔 흰 강아지, 게임방엔 올블랙 강아지가 한 마리씩 상주 중이에요.</p>
     </div>
     <div class="sum" aria-label="오늘의 요약">
       <button data-room="office" aria-label="비서실 — 정기 루틴 5종 열기">
@@ -511,7 +484,7 @@
       <button class="say-more" id="sayMore" type="button" aria-label="한마디 더">한마디 더</button>
     </div>
 
-    <p class="cap">핀을 누르면 방 화면이 열립니다 · 메모와 체크는 <b>이 브라우저에만</b> 저장됩니다</p>
+    <p class="cap">그림의 왼쪽·오른쪽을 누르면 방 화면이 열립니다 · 메모와 체크는 <b>이 브라우저에만</b> 저장됩니다</p>
 
     <nav class="chips" id="chips" aria-label="방 바로가기"></nav>
   </section>
@@ -742,7 +715,7 @@
   };
   function icon(id){ return ICONS[id] || ""; }
 
-  /* ── 방 정의 (핀 좌표 = 그림 속 실제 방 위치 %) ── */
+  /* ── 방 정의 ── */
   var ROOMS = [
     { id:"office", no:"01", icon:"office", name:"비서실", tag:"OFFICE · 302호",
       sub:"흰 강아지 · 루틴 / 협업 / 살림", x:16.5, y:67.5, label:"비서실",
@@ -786,22 +759,18 @@
   }
 
   /* ════════════════════════════════════════
-     지도 · 핀 · 칩 · 미리보기 카드
+     지도 · 칩 · 미리보기 카드
      ════════════════════════════════════════ */
   var map = $("#map"), chips = $("#chips"), roomCards = $("#roomCards");
 
+  /* 그림 위 투명 클릭 영역 — 왼쪽 절반=비서실, 오른쪽 절반=게임방 (보이는 요소 없음) */
   ROOMS.forEach(function(r, i){
-    var pin = document.createElement("button");
-    pin.type = "button";
-    pin.className = "pin";
-    pin.style.left = r.x + "%";
-    pin.style.top = r.y + "%";
-    pin.style.animationDelay = (i * .18) + "s";
-    pin.setAttribute("data-room", r.id);
-    pin.setAttribute("data-label", r.label);
-    pin.setAttribute("aria-label", r.name + " 열기");
-    pin.innerHTML = icon(r.icon) + '<span class="no">' + r.no + '</span>';
-    map.appendChild(pin);
+    var hit = document.createElement("button");
+    hit.type = "button";
+    hit.className = "map-hit" + (i === 0 ? " left" : " right");
+    hit.setAttribute("data-room", r.id);
+    hit.setAttribute("aria-label", r.name + " 열기");
+    map.appendChild(hit);
 
     var chip = document.createElement("button");
     chip.type = "button";
