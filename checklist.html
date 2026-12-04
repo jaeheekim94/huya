@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>302호 인스타그램 운영 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a4a;--muted:#8b7b95;--bg:#fff8f4;--line:#f3e6ec;--ig:linear-gradient(120deg,#ffc95c 0%,#ff8a5c 30%,#ff5fa2 62%,#9b6bff 100%);--round:"Jua","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all;background-color:var(--bg);background-image:radial-gradient(circle at 8% 0,#ffe1ec 0,transparent 38%),radial-gradient(circle at 96% 18%,#efe5ff 0,transparent 34%)}
+main{max-width:980px;margin:auto;padding:24px 20px 40px}
+h1,h2,.round{font-family:var(--round);font-weight:400}
+button{font:inherit;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:10px;padding:18px 0 6px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:2px;font-weight:700;color:#fff;background:var(--ig);padding:4px 12px;border-radius:99px}
+h1{font-size:42px;line-height:1.25;margin:14px 0 8px}
+h1 .grad{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:17px}
+.hero-art{width:100%;max-width:330px;justify-self:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.btn{border:0;border-radius:99px;padding:11px 20px;font-weight:700;background:var(--ink);color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* sticky nav */
+nav.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;padding:12px 0;margin:10px 0 0;background:linear-gradient(var(--bg) 75%,transparent)}
+nav.tabs a{flex:1;text-decoration:none;color:var(--ink);background:#fff;border-radius:16px;padding:9px 14px;box-shadow:0 4px 14px -8px rgba(59,42,74,.35);display:flex;flex-direction:column;gap:5px}
+nav.tabs .row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+nav.tabs .num{font-size:13px;color:var(--muted)}
+.mini{height:6px;border-radius:99px;background:#f2eaf0;overflow:hidden}
+.mini i,.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--a);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+
+/* sections */
+.sec{--a:#ff5f8f;--a2:#ffe6ee;position:relative;background:#fff;border-radius:28px;padding:28px;margin:18px 0 26px;box-shadow:0 14px 40px -28px rgba(59,42,74,.45);break-after:page}
+.sec[data-g="1"]{--a:#ff8a3d;--a2:#ffeedd}
+.sec[data-g="2"]{--a:#8b6bff;--a2:#eee8ff}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;border-radius:28px 28px 0 0;background:var(--a)}
+.sec-head{display:flex;gap:18px;align-items:center}
+.sec-art{width:128px;flex:none}
+.sec-title{flex:1;min-width:0}
+.tag{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--a)}
+h2{font-size:30px;margin:2px 0 10px;line-height:1.25}
+.prog{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:14px;background:var(--a2);border-radius:99px;overflow:hidden}
+.count{font-family:var(--round);font-size:20px;min-width:62px;text-align:right}
+.cheer{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.sec-tools{display:flex;gap:8px;margin-left:auto;align-self:flex-start}
+.chip{border:0;background:var(--a2);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+
+.period{width:100%;border:0;border-bottom:2px dashed var(--line);padding:12px 2px;margin:16px 0 14px;font:inherit;background:transparent;color:var(--ink)}
+.period:focus{outline:0;border-bottom-color:var(--a)}
+
+/* new period banner */
+.banner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--a2);border-radius:16px;padding:12px 16px;margin:16px 0 0;font-weight:700}
+.banner.show{display:flex}
+.banner span{flex:1;min-width:200px}
+.banner .chip{background:#fff}
+.banner .chip.go{background:var(--a);color:#fff}
+
+/* tasks */
+.tasks{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.ico{display:none}.task{padding:12px}}
+.task{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;user-select:none;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.task:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:0 8px 18px -12px var(--a)}
+.task input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.task.focus{outline:3px solid var(--a);outline-offset:3px}
+.box{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--a);display:grid;place-items:center;background:#fff;transition:.2s}
+.box svg{width:16px;height:16px;opacity:0;transform:scale(.2) rotate(-20deg);transition:.3s cubic-bezier(.3,1.8,.5,1)}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--a2);display:grid;place-items:center;font-size:22px;transition:.3s}
+.txt{flex:1;min-width:0}
+.txt strong{font-size:16.5px;transition:color .2s}
+.desc{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.5}
+.task.on{background:var(--a2);border-color:transparent}
+.task.on .box{background:var(--a);border-color:var(--a)}
+.task.on .box svg{opacity:1;transform:scale(1) rotate(0)}
+.task.on .ico{transform:rotate(-8deg) scale(1.06)}
+.task.on strong{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--a);color:#a395ad}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dot{border:2px solid var(--a);background:#fff;color:var(--ink);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;transition:.2s}
+.dot[aria-pressed="true"]{background:var(--a);color:#fff}
+
+/* memo */
+.note-title{font-weight:700;margin:24px 0 8px;display:flex;align-items:center;gap:6px}
+textarea{width:100%;min-height:100px;border:2px solid var(--line);border-radius:18px;padding:14px;font:inherit;resize:vertical;color:var(--ink);background:repeating-linear-gradient(#fff 0 31px,#f6eef2 31px 32px);line-height:32px}
+textarea:focus{outline:0;border-color:var(--a)}
+footer{font-size:12px;color:var(--muted);margin:22px 0 0;line-height:1.6}
+a{color:inherit}
+
+/* done sticker */
+.sticker{position:absolute;top:18px;right:22px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--round);font-size:16px;line-height:1.15;color:#e2445c;border:3px solid #e2445c;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px #e2445c;transform:rotate(-14deg) scale(0);opacity:0;transition:.45s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+.sec.done .sticker{transform:rotate(-14deg) scale(1);opacity:1}
+.sec.done .sec-tools{visibility:hidden}
+
+/* burst */
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:22px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r));opacity:0}}
+
+/* illustration motion */
+.float{animation:bob 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.float.d2{animation-delay:-1.1s}.float.d3{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{transform:scale(.55);opacity:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr}.hero-art{max-width:240px;order:-1}
+  h1{font-size:32px}
+  .sec{padding:22px 16px}
+  .sec-head{flex-wrap:wrap}.sec-art{width:96px}.sec-title{flex-basis:100%}
+  .sec-tools{position:absolute;top:20px;right:16px}
+  h2{font-size:24px}
+  nav.tabs a{padding:8px 10px}nav.tabs .row{font-size:14px}
+  .sticker{width:78px;height:78px;font-size:13px}
+}
+@media print{
+  @page{size:A4;margin:13mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  body{background:#fff;font-size:10pt}
+  main{padding:0;max-width:none}
+  .hero,.toolbar,.hint,nav.tabs,.banner,.sec-tools,.burst{display:none!important}
+  .sec{box-shadow:none;border-radius:0;margin:0;padding:6mm 0 0;min-height:265mm}
+  .sec::before{border-radius:0}
+  .sec:last-of-type{break-after:auto}
+  .sec-art{width:90px}
+  .tasks{grid-template-columns:1fr 1fr}
+  .task{break-inside:avoid;padding:10px 12px}
+  .task:hover{transform:none;box-shadow:none}
+  textarea{min-height:110px}
+  footer{font-size:8pt}
+}
+</style>
+</head>
+<body>
+
+<!-- shared gradients / shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffc95c"/><stop offset=".35" stop-color="#ff8a5c"/><stop offset=".68" stop-color="#ff5fa2"/><stop offset="1" stop-color="#9b6bff"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3f7"/><stop offset="1" stop-color="#f1eaff"/></linearGradient>
+    <path id="heart" d="M8 14C8 14 0 9.2 0 4.2 0 1.6 2 0 4.2 0 6 0 7.3 1 8 2.4 8.7 1 10 0 11.8 0 14 0 16 1.6 16 4.2 16 9.2 8 14 8 14Z"/>
+    <path id="spark" d="M0-9Q1.2-1.2 9 0 1.2 1.2 0 9-1.2 1.2-9 0-1.2-1.2 0-9Z"/>
+    <symbol id="check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <clipPath id="clipStory"><circle cx="58" cy="67" r="36"/></clipPath>
+    <symbol id="pupW" viewBox="0 0 100 120">
+      <path d="M74 98q18 8 16-8" fill="none" stroke="#efe7ee" stroke-width="13" stroke-linecap="round"/>
+      <path d="M74 98q18 8 16-8" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+      <ellipse cx="21" cy="55" rx="11.5" ry="26" transform="rotate(9 21 55)" fill="#2b2231"/>
+      <ellipse cx="79" cy="55" rx="11.5" ry="26" transform="rotate(-9 79 55)" fill="#2b2231"/>
+      <path d="M50 62c20 0 30 16 30 34 0 12-10 18-30 18s-30-6-30-18c0-18 10-34 30-34z" fill="#fff"/>
+      <ellipse cx="37" cy="108" rx="10.5" ry="7.5" fill="#fff" stroke="#efe7ee" stroke-width="1.4"/>
+      <ellipse cx="63" cy="108" rx="10.5" ry="7.5" fill="#fff" stroke="#efe7ee" stroke-width="1.4"/>
+      <ellipse cx="50" cy="46" rx="34" ry="32" fill="#fff"/>
+      <path d="M50 76c-13 0-23-6-28-16 3 13 14 21 28 21s25-8 28-21c-5 10-15 16-28 16z" fill="#f5eef5"/>
+      <path d="M50 15q-1-6 3-7-1 4 3 5 1-4 4-3-1 4 1 6z" fill="#fff"/>
+      <ellipse cx="50" cy="58" rx="16.5" ry="12" fill="#fdf9fd"/>
+      <ellipse cx="50" cy="53" rx="5.6" ry="4.4" fill="#2b2231"/>
+      <ellipse cx="48.2" cy="51.4" rx="1.7" ry="1.1" fill="#fff" opacity=".85"/>
+      <path d="M50 57.5v3.5M50 60.5q-5 6-9.5 1M50 60.5q5 6 9.5 1" fill="none" stroke="#2b2231" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="37" cy="44" rx="5.2" ry="6.4" fill="#2b2231"/>
+      <ellipse cx="63" cy="44" rx="5.2" ry="6.4" fill="#2b2231"/>
+      <circle cx="35.3" cy="41.3" r="1.9" fill="#fff"/>
+      <circle cx="61.3" cy="41.3" r="1.9" fill="#fff"/>
+      <path d="M31 32.5q5-3.2 10-1M69 32.5q-5-3.2-10-1" fill="none" stroke="#2b2231" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="26" cy="56" rx="6.2" ry="3.6" fill="#ff9fbb" opacity=".55"/>
+      <ellipse cx="74" cy="56" rx="6.2" ry="3.6" fill="#ff9fbb" opacity=".55"/>
+    </symbol>
+    <symbol id="pupB" viewBox="0 0 100 120">
+      <path d="M74 98q18 8 16-8" fill="none" stroke="#3c3149" stroke-width="13" stroke-linecap="round"/>
+      <path d="M74 98q18 8 16-8" fill="none" stroke="#2b2231" stroke-width="9.5" stroke-linecap="round"/>
+      <ellipse cx="21" cy="55" rx="11.5" ry="26" transform="rotate(9 21 55)" fill="#241c2d"/>
+      <ellipse cx="79" cy="55" rx="11.5" ry="26" transform="rotate(-9 79 55)" fill="#241c2d"/>
+      <path d="M50 62c20 0 30 16 30 34 0 12-10 18-30 18s-30-6-30-18c0-18 10-34 30-34z" fill="#2b2231"/>
+      <path d="M50 66c-8 0-14 5-17 12 5-5 10-7 17-7s12 2 17 7c-3-7-9-12-17-12z" fill="#fff" opacity=".95"/>
+      <ellipse cx="37" cy="108" rx="10.5" ry="7.5" fill="#2b2231"/>
+      <ellipse cx="63" cy="108" rx="10.5" ry="7.5" fill="#2b2231"/>
+      <ellipse cx="34" cy="110" rx="4.4" ry="2.5" fill="#fff" opacity=".75"/>
+      <ellipse cx="66" cy="110" rx="4.4" ry="2.5" fill="#fff" opacity=".75"/>
+      <ellipse cx="50" cy="46" rx="34" ry="32" fill="#2b2231"/>
+      <path d="M22 34c6-11 16-17 28-17s22 6 28 17c-7-8-16-12-28-12s-21 4-28 12z" fill="#3c3149"/>
+      <path d="M50 15q-1-6 3-7-1 4 3 5 1-4 4-3-1 4 1 6z" fill="#2b2231"/>
+      <ellipse cx="50" cy="58" rx="16.5" ry="12" fill="#372c45"/>
+      <ellipse cx="50" cy="53" rx="5.6" ry="4.4" fill="#151019"/>
+      <ellipse cx="48.2" cy="51.4" rx="1.7" ry="1.1" fill="#fff" opacity=".8"/>
+      <path d="M50 57.5v3M43.5 60.5q6.5 8 13 0z" fill="#151019"/>
+      <path d="M46 65q4 3.5 8 0" fill="none" stroke="#ff7e9d" stroke-width="3.4" stroke-linecap="round"/>
+      <ellipse cx="37" cy="44" rx="5.2" ry="6.4" fill="#151019"/>
+      <ellipse cx="63" cy="44" rx="5.2" ry="6.4" fill="#151019"/>
+      <circle cx="35.3" cy="41.3" r="1.9" fill="#fff"/>
+      <circle cx="61.3" cy="41.3" r="1.9" fill="#fff"/>
+      <path d="M31 32.5q5-3.2 10-1M69 32.5q-5-3.2-10-1" fill="none" stroke="#544563" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="26" cy="56" rx="6.2" ry="3.6" fill="#ff7e9d" opacity=".45"/>
+      <ellipse cx="74" cy="56" rx="6.2" ry="3.6" fill="#ff7e9d" opacity=".45"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<main>
+<header class="hero">
+  <div>
+    <span class="eyebrow">302호 · @huya_meal INSTAGRAM ROUTINE</span>
+    <h1>꾸준한 운영이<br><span class="grad">내 브랜딩</span>이 됩니다.</h1>
+    <p>302호의 인스타 루틴 — 매일 소통하고, 매주 제작하고, 매달 개선해요.</p>
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+      <button class="btn ghost" id="reset">체크·메모 전체 초기화</button>
+    </div>
+    <p class="hint">카드 아무 곳이나 눌러 체크하세요. 체크와 메모는 이 브라우저에 자동 저장돼요. (다른 기기와는 공유되지 않아요)</p>
+  </div>
+
+  <!-- hero illustration: phone + white & black puppy -->
+  <svg class="hero-art" viewBox="0 0 320 250" role="img" aria-label="99+ 하트 알림이 뜬 스마트폰 옆에서 함께 반기는 흰 강아지와 올블랙 강아지 일러스트">
+    <ellipse cx="160" cy="236" rx="106" ry="10" fill="#3b2a4a" opacity=".08"/>
+    <circle cx="152" cy="118" r="102" fill="#ffe6ef"/>
+    <circle cx="258" cy="200" r="32" fill="#efe6ff"/>
+    <circle cx="44" cy="56" r="19" fill="#fff3e2"/>
+    <g class="float">
+      <g transform="rotate(-5 160 128)">
+        <rect x="112" y="34" width="96" height="176" rx="24" fill="url(#ig)"/>
+        <rect x="119" y="42" width="82" height="160" rx="18" fill="url(#scr)"/>
+        <rect x="148" y="48" width="24" height="5" rx="2.5" fill="#3b2a4a" opacity=".14"/>
+        <circle cx="136" cy="70" r="8.5" fill="#fff" stroke="url(#ig)" stroke-width="2.6"/>
+        <circle cx="158" cy="70" r="8.5" fill="#fff" stroke="url(#ig)" stroke-width="2.6"/>
+        <circle cx="180" cy="70" r="8.5" fill="#fff" stroke="#e2d6e6" stroke-width="2.6"/>
+        <rect x="128" y="88" width="24" height="24" rx="6" fill="#ffd9e6"/>
+        <rect x="157" y="88" width="24" height="24" rx="6" fill="#e6dbff"/>
+        <rect x="128" y="117" width="24" height="24" rx="6" fill="#ffe8cf"/>
+        <rect x="157" y="117" width="24" height="24" rx="6" fill="#ffd9e6"/>
+        <use href="#heart" transform="translate(128 156) scale(0.85)" fill="#ff5f8f"/>
+        <path d="M152 155a6.5 6.5 0 1 1-3.3 12.1L145 170l1.3-4.4a6.5 6.5 0 0 1 5.7-10.6z" fill="none" stroke="#3b2a4a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M170 156l13 5-13 6 2.4-6z" fill="none" stroke="#3b2a4a" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="126" y="184" width="56" height="5" rx="2.5" fill="#3b2a4a" opacity=".08"/>
+      </g>
+    </g>
+    <g class="float d2" transform="rotate(6 56 172)">
+      <use href="#pupW" x="0" y="98" width="104" height="125"/>
+    </g>
+    <g class="float d3" transform="rotate(-6 262 172)">
+      <use href="#pupB" x="214" y="96" width="104" height="125"/>
+    </g>
+    <g class="float">
+      <rect x="212" y="26" width="80" height="36" rx="18" fill="#ff4f84"/>
+      <path d="M230 61l4 11 9-11z" fill="#ff4f84"/>
+      <use href="#heart" transform="translate(224 37)" fill="#fff"/>
+      <text x="246" y="50" fill="#fff" font-family="Jua,Malgun Gothic,sans-serif" font-size="18" font-weight="700">99+</text>
+    </g>
+    <use class="float" href="#heart" transform="translate(90 56) scale(1.15)" fill="#ff8fb3"/>
+    <use class="float d3" href="#heart" transform="translate(64 92) scale(.8)" fill="#ffb36b"/>
+    <use class="float d2" href="#heart" transform="translate(244 72) scale(.9)" fill="#ff9ec0"/>
+    <use class="twinkle" href="#spark" transform="translate(18 196)" fill="#ffc95c"/>
+    <use class="twinkle" href="#spark" transform="translate(208 226) scale(.6)" fill="#9b6bff" style="animation-delay:-1s"/>
+    <use class="twinkle" href="#spark" transform="translate(112 62) scale(.5)" fill="#ff5fa2" style="animation-delay:-1.6s"/>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="섹션 바로가기">
+  <a href="#sec0" style="--a:#ff5f8f"><span class="row">☀️ 매일 <span class="num" id="nav0">0/5</span></span><span class="mini"><i id="navbar0"></i></span></a>
+  <a href="#sec1" style="--a:#ff8a3d"><span class="row">🎬 매주 <span class="num" id="nav1">0/6</span></span><span class="mini"><i id="navbar1"></i></span></a>
+  <a href="#sec2" style="--a:#8b6bff"><span class="row">📈 매달 <span class="num" id="nav2">0/5</span></span><span class="mini"><i id="navbar2"></i></span></a>
+</nav>
+
+<!-- ============ DAILY ============ -->
+<section class="sec" id="sec0" data-g="0">
+  <div class="sticker">참 잘했어요<br>💮</div>
+  <div class="sec-head">
+    <!-- story ring: white puppy + DM bubble -->
+    <svg class="sec-art" viewBox="0 0 140 130" aria-hidden="true">
+      <circle cx="58" cy="67" r="48" fill="#ffe9df"/>
+      <g clip-path="url(#clipStory)"><use href="#pupW" x="16" y="21" width="84" height="101"/></g>
+      <circle cx="58" cy="67" r="40" fill="none" stroke="url(#ig)" stroke-width="7"/>
+      <g class="float d2">
+        <rect x="88" y="4" width="48" height="30" rx="15" fill="#ff5f8f"/>
+        <path d="M99 32l-2 11 11-10z" fill="#ff5f8f"/>
+        <circle cx="101" cy="19" r="3" fill="#fff"/><circle cx="112" cy="19" r="3" fill="#fff"/><circle cx="123" cy="19" r="3" fill="#fff"/>
+      </g>
+      <use class="float" href="#heart" transform="translate(104 88) scale(1.2)" fill="#ff8fb3"/>
+      <use class="twinkle" href="#spark" transform="translate(13 22) scale(.8)" fill="#ffc95c"/>
+      <use class="twinkle" href="#spark" transform="translate(133 58) scale(.55)" fill="#9b6bff" style="animation-delay:-1.1s"/>
+    </svg>
+    <div class="sec-title">
+      <div class="tag">01 / DAILY ROUTINE</div>
+      <h2>매일 · 소통하고 관찰하기</h2>
+      <div class="prog"><div class="bar"><i id="bar0"></i></div><span class="count" id="count0">0 / 5</span></div>
+      <p class="cheer" id="cheer0"></p>
+    </div>
+    <div class="sec-tools"><button class="chip" data-clear="0">체크 비우기</button></div>
+  </div>
+  <div class="banner" id="banner0"><span>☀️ 새로운 하루예요! 어제 체크를 비우고 새로 시작할까요?</span><button class="chip go" data-clear-now="0">비우기</button><button class="chip" data-keep="0">그대로 두기</button></div>
+
+  <input class="period" id="period0" aria-label="매일 기록 기간" placeholder="✏️ @huya_meal · 기록 날짜">
+  <div class="tasks">
+    <label class="task"><input type="checkbox" data-group="0" id="task0_0"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📸</span><span class="txt"><strong>스토리 업로드</strong><span class="desc">오늘의 일상, 작업 과정, 질문 등으로 소식을 전하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="0" id="task0_1"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">💬</span><span class="txt"><strong>대댓글 작성</strong><span class="desc">게시물에 달린 댓글을 확인하고 답글을 남기세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="0" id="task0_2"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🔥</span><span class="txt"><strong>떡상 릴스 찾아보기</strong><span class="desc">반응 좋은 릴스의 첫 장면과 주제를 살펴보세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="0" id="task0_3"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📩</span><span class="txt"><strong>DM 답변</strong><span class="desc">받은 메시지를 확인하고 답변하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="0" id="task0_4"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📊</span><span class="txt"><strong>인사이트 체크</strong><span class="desc">조회수, 도달, 저장, 공유, 팔로워 변화를 확인하세요.</span></span></label>
+  </div>
+  <p class="note-title">💡 오늘 발견한 아이디어 / 다음 행동</p>
+  <textarea id="memo0" aria-label="매일 메모" placeholder="자유롭게 기록하세요."></textarea>
+  <footer>항목: 제공 영상·게시글 및 첨부 화면 기반 / 설명과 메모란: 실행을 돕기 위해 추가<br>출처: <a href="https://www.instagram.com/reel/DgfarTPpkFY/">리지팍 Instagram 원본 릴스</a></footer>
+</section>
+
+<!-- ============ WEEKLY ============ -->
+<section class="sec" id="sec1" data-g="1">
+  <div class="sticker">참 잘했어요<br>💮</div>
+  <div class="sec-head">
+    <!-- clapperboard + black puppy -->
+    <svg class="sec-art" viewBox="0 0 140 130" aria-hidden="true">
+      <ellipse cx="66" cy="122" rx="58" ry="6" fill="#3b2a4a" opacity=".08"/>
+      <g class="float d2">
+        <rect x="4" y="48" width="74" height="70" rx="10" fill="#ffe2cc" stroke="#3b2a4a" stroke-width="3.4"/>
+        <g transform="rotate(-6 4 48)">
+          <rect x="4" y="28" width="74" height="20" rx="5" fill="#3b2a4a"/>
+          <path d="M15 28h10l-7 20H8zM37 28h10l-7 20H30zM59 28h10l-7 20H52z" fill="#fff"/>
+        </g>
+        <text x="41" y="96" text-anchor="middle" font-family="Jua,Malgun Gothic,sans-serif" font-size="24" fill="#ff8a3d">×3</text>
+      </g>
+      <g class="float">
+        <use href="#pupB" x="74" y="46" width="62" height="74"/>
+      </g>
+      <circle cx="120" cy="28" r="16" fill="url(#ig)"/>
+      <path d="M115 19l13 9-13 9z" fill="#fff"/>
+      <use class="twinkle" href="#spark" transform="translate(84 12) scale(.65)" fill="#ffc95c"/>
+      <use class="twinkle" href="#spark" transform="translate(132 66) scale(.5)" fill="#ff5fa2" style="animation-delay:-1.2s"/>
+    </svg>
+    <div class="sec-title">
+      <div class="tag">02 / WEEKLY ROUTINE</div>
+      <h2>매주 · 제작하고 점검하기</h2>
+      <div class="prog"><div class="bar"><i id="bar1"></i></div><span class="count" id="count1">0 / 6</span></div>
+      <p class="cheer" id="cheer1"></p>
+    </div>
+    <div class="sec-tools"><button class="chip" data-clear="1">체크 비우기</button></div>
+  </div>
+  <div class="banner" id="banner1"><span>🎬 새로운 한 주예요! 지난주 체크를 비우고 새로 시작할까요?</span><button class="chip go" data-clear-now="1">비우기</button><button class="chip" data-keep="1">그대로 두기</button></div>
+
+  <input class="period" id="period1" aria-label="매주 기록 기간" placeholder="✏️ @huya_meal · 기록 기간">
+  <div class="tasks">
+    <label class="task"><input type="checkbox" data-group="1" id="task1_0"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🎞️</span><span class="txt"><strong>릴스 최소 3개 발행</strong><span class="desc">발행할 때마다 아래 칸을 하나씩 채우세요.</span><span class="dots" role="group" aria-label="이번 주 발행한 릴스"><button type="button" class="dot" data-reel="0" aria-pressed="false">1편</button><button type="button" class="dot" data-reel="1" aria-pressed="false">2편</button><button type="button" class="dot" data-reel="2" aria-pressed="false">3편</button></span></span></label>
+    <label class="task"><input type="checkbox" data-group="1" id="task1_1"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🎥</span><span class="txt"><strong>촬영 몰아서 하기</strong><span class="desc">장소와 준비물을 맞춰 여러 편을 한 번에 촬영하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="1" id="task1_2"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">✍️</span><span class="txt"><strong>대본 몰아서 쓰기</strong><span class="desc">첫 문장, 핵심 내용, 마지막 행동 유도를 준비하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="1" id="task1_3"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🔎</span><span class="txt"><strong>주간 점검 확인하기</strong><span class="desc">계획 대비 발행 수와 콘텐츠별 반응을 돌아보세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="1" id="task1_4"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🗓️</span><span class="txt"><strong>일주일 치 계획 짜기</strong><span class="desc">다음 주 주제, 촬영일, 편집일, 발행일을 배치하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="1" id="task1_5"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🚀</span><span class="txt"><strong>떡상 레퍼런스 찾고 분석</strong><span class="desc">잘된 이유를 적고 내 주제에 적용할 요소를 고르세요.</span></span></label>
+  </div>
+  <p class="note-title">🌟 이번 주 잘된 점 / 다음 주에 바꿀 점</p>
+  <textarea id="memo1" aria-label="매주 메모" placeholder="자유롭게 기록하세요."></textarea>
+  <footer>항목: 제공 영상·게시글 및 첨부 화면 기반 / 설명과 메모란: 실행을 돕기 위해 추가<br>출처: <a href="https://www.instagram.com/reel/DgfarTPpkFY/">리지팍 Instagram 원본 릴스</a></footer>
+</section>
+
+<!-- ============ MONTHLY ============ -->
+<section class="sec" id="sec2" data-g="2">
+  <div class="sticker">참 잘했어요<br>💮</div>
+  <div class="sec-head">
+    <!-- calendar + white & black puppy peeking over it -->
+    <svg class="sec-art" viewBox="0 0 140 130" aria-hidden="true">
+      <ellipse cx="66" cy="122" rx="58" ry="6" fill="#3b2a4a" opacity=".08"/>
+      <g class="float">
+        <use href="#pupW" x="10" y="4" width="60" height="72"/>
+      </g>
+      <g class="float d3">
+        <use href="#pupB" x="58" y="5" width="58" height="70"/>
+      </g>
+      <g class="float d2">
+        <rect x="8" y="52" width="114" height="66" rx="14" fill="#fff" stroke="#3b2a4a" stroke-width="3.4"/>
+        <path d="M8 66a14 14 0 0 1 14-14h86a14 14 0 0 1 14 14v6H8z" fill="#b9a3ff" stroke="#3b2a4a" stroke-width="3.4" stroke-linejoin="round"/>
+        <rect x="26" y="44" width="7" height="18" rx="3.5" fill="#3b2a4a"/><rect x="96" y="44" width="7" height="18" rx="3.5" fill="#3b2a4a"/>
+        <rect x="30" y="94" width="11" height="16" rx="3" fill="#ffc95c"/>
+        <rect x="48" y="88" width="11" height="22" rx="3" fill="#ff8a5c"/>
+        <rect x="66" y="80" width="11" height="30" rx="3" fill="#ff5fa2"/>
+        <path d="M32 90l18-8 10 4 14-16" fill="none" stroke="#8b6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 66l8 0 0 8" fill="none" stroke="#8b6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <use class="twinkle" href="#spark" transform="translate(124 34) scale(.7)" fill="#ffc95c"/>
+      <use class="twinkle" href="#spark" transform="translate(6 34) scale(.5)" fill="#9b6bff" style="animation-delay:-1s"/>
+    </svg>
+    <div class="sec-title">
+      <div class="tag">03 / MONTHLY ROUTINE</div>
+      <h2>매달 · 분석하고 실험하기</h2>
+      <div class="prog"><div class="bar"><i id="bar2"></i></div><span class="count" id="count2">0 / 5</span></div>
+      <p class="cheer" id="cheer2"></p>
+    </div>
+    <div class="sec-tools"><button class="chip" data-clear="2">체크 비우기</button></div>
+  </div>
+  <div class="banner" id="banner2"><span>📈 새로운 달이에요! 지난달 체크를 비우고 새로 시작할까요?</span><button class="chip go" data-clear-now="2">비우기</button><button class="chip" data-keep="2">그대로 두기</button></div>
+
+  <input class="period" id="period2" aria-label="매달 기록 기간" placeholder="✏️ @huya_meal · 기록 월">
+  <div class="tasks">
+    <label class="task"><input type="checkbox" data-group="2" id="task2_0"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📈</span><span class="txt"><strong>월간 요약 확인</strong><span class="desc">한 달간 도달, 조회수, 팔로워 변화와 발행 수를 정리하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="2" id="task2_1"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📝</span><span class="txt"><strong>한 달 회고 콘텐츠</strong><span class="desc">이번 달 배운 점과 변화를 콘텐츠로 정리하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="2" id="task2_2"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">📅</span><span class="txt"><strong>다음 달 이슈 확인</strong><span class="desc">계절, 행사, 관심 주제를 다음 달 기획에 반영하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="2" id="task2_3"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🧪</span><span class="txt"><strong>새로운 포맷 1개 시도</strong><span class="desc">기존과 다른 구성이나 전달 방식 한 가지를 시험하세요.</span></span></label>
+    <label class="task"><input type="checkbox" data-group="2" id="task2_4"><span class="box"><svg><use href="#check"/></svg></span><span class="ico">🏆</span><span class="txt"><strong>조회수 잘 나온 것 분석</strong><span class="desc">성과가 좋은 콘텐츠의 주제와 첫 장면, 구성을 비교하세요.</span></span></label>
+  </div>
+  <p class="note-title">🧠 이번 달 배운 점 / 다음 달 실험</p>
+  <textarea id="memo2" aria-label="매달 메모" placeholder="자유롭게 기록하세요."></textarea>
+  <footer>항목: 제공 영상·게시글 및 첨부 화면 기반 / 설명과 메모란: 실행을 돕기 위해 추가<br>출처: <a href="https://www.instagram.com/reel/DgfarTPpkFY/">리지팍 Instagram 원본 릴스</a></footer>
+</section>
+</main>
+
+<script>
+(()=>{
+const KEY='huya-instagram-routine-v1';     // 302호 전용 저장 키
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fields=$$('input[id],textarea[id]');
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+for(const el of fields){if(el.id in saved){if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]}}
+const meta=Object.assign({reels:[false,false,false]},saved.__meta||{});
+
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function stampFor(g){const d=new Date();if(g===0)return ymd(d);if(g===1){const m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));return 'W'+ymd(m)}return ymd(d).slice(0,7)}
+
+function save(){const data={__meta:meta};for(const el of fields)data[el.id]=el.type==='checkbox'?el.checked:el.value;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+
+const cheers=['시작해 볼까요? 하나만 체크해도 충분해요 🙂','좋아요, 이 흐름 그대로! 💪','거의 다 왔어요! 조금만 더 ✨','완료! 오늘도 브랜딩 한 칸 쌓았어요 🎉'];
+const prevDone=[null,null,null];
+function update(celebrate){
+  $$('.task').forEach(t=>t.classList.toggle('on',t.querySelector('input').checked));
+  $$('.dot').forEach(b=>b.setAttribute('aria-pressed',String(!!meta.reels[+b.dataset.reel])));
+  for(let g=0;g<3;g++){
+    const all=$$('[data-group="'+g+'"]'),n=all.filter(x=>x.checked).length,t=all.length,pct=n/t*100;
+    $('#count'+g).textContent=n+' / '+t; $('#nav'+g).textContent=n+'/'+t;
+    $('#bar'+g).style.width=pct+'%'; $('#navbar'+g).style.width=pct+'%';
+    $('#cheer'+g).textContent=cheers[n===0?0:n===t?3:pct<50?1:2];
+    const sec=$('#sec'+g),done=n===t;
+    sec.classList.toggle('done',done);
+    if(celebrate&&done&&prevDone[g]===false)burst(sec);
+    prevDone[g]=done;
+  }
+}
+function burst(sec){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=sec.querySelector('.bar').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top;
+  const em=['💖','✨','🎉','💗','⭐','🧡','💜'];
+  for(let i=0;i<18;i++){const s=document.createElement('span');s.className='burst';s.textContent=em[i%em.length];
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*120;
+    s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-60+'px');s.style.setProperty('--r',(Math.random()*120-60)+'deg');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}
+}
+function touch(g){meta['g'+g]=stampFor(g);$('#banner'+g).classList.remove('show')}
+function clearGroup(g){$$('[data-group="'+g+'"]').forEach(x=>x.checked=false);if(g===1)meta.reels=[false,false,false];touch(g);save();update(false)}
+
+// events
+fields.forEach(el=>{
+  if(el.type==='checkbox'){
+    el.addEventListener('change',()=>{const g=+el.dataset.group;
+      if(el.id==='task1_0')meta.reels=[el.checked,el.checked,el.checked];
+      touch(g);save();update(true)});
+    el.addEventListener('focus',()=>el.closest('.task').classList.add('focus'));
+    el.addEventListener('blur',()=>el.closest('.task').classList.remove('focus'));
+  }else el.addEventListener('input',save);
+});
+$$('.dot').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+  const i=+b.dataset.reel;meta.reels[i]=!meta.reels[i];
+  $('#task1_0').checked=meta.reels.every(Boolean);touch(1);save();update(true)}));
+$$('[data-clear]').forEach(b=>b.onclick=()=>{if(confirm('이 섹션의 체크만 비울까요? (메모는 유지돼요)'))clearGroup(+b.dataset.clear)});
+$$('[data-clear-now]').forEach(b=>b.onclick=()=>clearGroup(+b.dataset.clearNow));
+$$('[data-keep]').forEach(b=>b.onclick=()=>{touch(+b.dataset.keep);save()});
+$('#reset').onclick=()=>{if(confirm('모든 체크와 메모를 지울까요?')){fields.forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});meta.reels=[false,false,false];[0,1,2].forEach(touch);save();update(false)}};
+
+// 새 날/주/달이면 지난 체크 비우기 제안
+for(let g=0;g<3;g++){
+  const any=$$('[data-group="'+g+'"]').some(x=>x.checked)||(g===1&&meta.reels.some(Boolean));
+  if(!meta['g'+g])meta['g'+g]=stampFor(g);
+  else if(any&&meta['g'+g]!==stampFor(g))$('#banner'+g).classList.add('show');
+}
+save();update(false);
+})();
+</script>
+</body>
+</html>
