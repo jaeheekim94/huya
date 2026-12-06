@@ -1368,9 +1368,17 @@ function loadAllFonts() {
 function fontsAvailable() {
   try {
     return document.fonts.check('400 48px "Pretendard"', '가')
-        && document.fonts.check('700 48px "Gmarket Sans"', '가');
+        && document.fonts.check('700 48px "Gmarket Sans"', '가')
+        && document.fonts.check('400 48px "Hakgyoansim Allimjang"', '가')
+        && document.fonts.check('700 48px "Hakgyoansim Allimjang"', '가')
+        && document.fonts.check('400 48px "Neujoh"', '가');
   } catch (e) { return false; }
 }
+try {
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener('loadingdone', () => { paint(); });
+  }
+} catch (e) {}
 /* 폰트가 늦거나 CDN이 막혀도 화면이 멈추지 않게 시한을 두고 몇 번 다시 시도한다 */
 async function ensureFonts(force) {
   if (fontPromise && !force && fontsAvailable()) return fontPromise;
@@ -1556,42 +1564,32 @@ function buildBubblePath(ctx, rx, ry, rw, rh, shape, radius) {
   if (shape === 'softcloud' || shape === 'cloud') {
     const isSoft = shape === 'softcloud';
     const topN = isSoft ? 3 : 4;
-    const sideN = isSoft ? 1 : 2;
-    const bulge = isSoft ? Math.min(26, Math.max(14, rh * 0.16)) : Math.min(24, Math.max(12, rh * 0.15));
-    const inset = isSoft ? 6 : 4;
-    const x0 = rx + inset, y0 = ry + inset, x1 = rx + rw - inset, y1 = ry + rh - inset;
-    const w0 = Math.max(20, x1 - x0), h0 = Math.max(20, y1 - y0);
+    const bulge = isSoft ? Math.min(28, Math.max(18, rh * 0.22)) : Math.min(24, Math.max(14, rh * 0.18));
+    const sideR = Math.max(20, rh * 0.52);
+    const x0 = rx + sideR * 0.35, x1 = rx + rw - sideR * 0.35;
+    const y0 = ry + 4, y1 = ry + rh - 4;
+    const w0 = Math.max(20, x1 - x0);
     ctx.moveTo(x0, y0);
     // 윗변 (왼 -> 오)
     for (let i = 0; i < topN; i++) {
       const sx = x0 + (w0 * i) / topN;
       const ex = x0 + (w0 * (i + 1)) / topN;
       const mx = (sx + ex) / 2;
-      const b = bulge * (i === 1 && topN === 3 ? 1.25 : 0.95);
-      ctx.quadraticCurveTo(mx, y0 - b * 1.45, ex, y0);
+      const b = bulge * (i === 1 && topN === 3 ? 1.25 : 0.98);
+      ctx.quadraticCurveTo(mx, y0 - b * 1.4, ex, y0);
     }
-    // 오른변 (위 -> 아래)
-    for (let i = 0; i < sideN; i++) {
-      const sy = y0 + (h0 * i) / sideN;
-      const ey = y0 + (h0 * (i + 1)) / sideN;
-      const my = (sy + ey) / 2;
-      ctx.quadraticCurveTo(x1 + bulge * 1.55, my, x1, ey);
-    }
+    // 오른변: 둥글게 반원 한 번에 감싸기
+    ctx.bezierCurveTo(x1 + bulge * 1.85, y0 - bulge * 0.15, x1 + bulge * 1.85, y1 + bulge * 0.15, x1, y1);
     // 아랫변 (오 -> 왼)
     for (let i = topN - 1; i >= 0; i--) {
       const sx = x0 + (w0 * (i + 1)) / topN;
       const ex = x0 + (w0 * i) / topN;
       const mx = (sx + ex) / 2;
-      const b = bulge * (i === 1 && topN === 3 ? 1.2 : 0.95);
-      ctx.quadraticCurveTo(mx, y1 + b * 1.4, ex, y1);
+      const b = bulge * (i === 1 && topN === 3 ? 1.2 : 0.98);
+      ctx.quadraticCurveTo(mx, y1 + b * 1.35, ex, y1);
     }
-    // 왼변 (아래 -> 위)
-    for (let i = sideN - 1; i >= 0; i--) {
-      const sy = y0 + (h0 * (i + 1)) / sideN;
-      const ey = y0 + (h0 * i) / sideN;
-      const my = (sy + ey) / 2;
-      ctx.quadraticCurveTo(x0 - bulge * 1.55, my, x0, ey);
-    }
+    // 왼변: 둥글게 반원 한 번에 감싸기
+    ctx.bezierCurveTo(x0 - bulge * 1.85, y1 + bulge * 0.15, x0 - bulge * 1.85, y0 - bulge * 0.15, x0, y0);
     ctx.closePath();
     return;
   }
@@ -3750,7 +3748,10 @@ function hitTest(pt) {
     const m = textMetrics(l);
     const r = D2R(l.rot || 0);
     const q = rotAround(pt.x, pt.y, m.cx, m.cy, -r);
-    const padX = Math.max(12, 6 * uPx), padY = Math.max(10, 5 * uPx);
+    const extraX = l.bgOn ? (l.bgPadX || 0) + 22 : 0;
+    const extraY = l.bgOn ? (l.bgPadY || 0) + 22 : 0;
+    const padX = Math.max(16, 8 * uPx) + extraX;
+    const padY = Math.max(14, 7 * uPx) + extraY;
     if (q.x >= m.left - padX && q.x <= m.left + m.w + padX &&
         q.y >= m.top - padY && q.y <= m.top + m.h + padY) return l;
   }
@@ -3818,7 +3819,7 @@ stage.addEventListener('pointerdown', e => {
   closeInlineEditor();
   const pt = toCanvas(e);
   const hnd = hitHandle(pt);
-  stage.setPointerCapture(e.pointerId);
+  try { stage.setPointerCapture(e.pointerId); } catch (err) {}
 
   if (hnd) {
     const l = layer();
@@ -4175,6 +4176,10 @@ $$('#fontChips .chip').forEach(b => b.addEventListener('click', () => {
   const l = layer(); if (!l) return;
   l.font = b.dataset.v;
   l.weight = nearestWeight(l.font, l.weight);
+  const f = FONTS[l.font] || FONTS.pretendard;
+  try {
+    document.fonts.load(l.weight + ' ' + l.size + 'px "' + f.family + '"', l.text || '가').then(() => paint());
+  } catch (e) {}
   record(); paint();
 }));
 $('#layerText').addEventListener('input', e => {
@@ -4397,6 +4402,7 @@ function applyPageTemplate(kind) {
   }
   closeInlineEditor();
   record(); paint();
+  ensureFonts(true);
   toast('템플릿을 적용했어요! 글씨를 눌러 수정해 보세요');
 }
 $$('#tplChips .chip').forEach(b => b.addEventListener('click', () => {
