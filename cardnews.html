@@ -1554,19 +1554,44 @@ function buildBubblePath(ctx, rx, ry, rw, rh, shape, radius) {
     return;
   }
   if (shape === 'softcloud' || shape === 'cloud') {
-    const lobes = shape === 'softcloud' ? 8 : 12;
-    const amp = shape === 'softcloud' ? 0.12 : 0.14;
-    const pts = [];
-    const steps = lobes * 12;
-    for (let i = 0; i < steps; i++) {
-      const t = (i / steps) * Math.PI * 2;
-      const bump = Math.abs(Math.sin((lobes / 2) * t));
-      const kx = rxR * (1 + amp * bump);
-      const ky = ryR * (1 + amp * 1.15 * bump);
-      pts.push([cx + Math.cos(t) * kx, cy + Math.sin(t) * ky]);
+    const isSoft = shape === 'softcloud';
+    const topN = isSoft ? 3 : 4;
+    const sideN = isSoft ? 1 : 2;
+    const bulge = isSoft ? Math.min(26, Math.max(14, rh * 0.16)) : Math.min(24, Math.max(12, rh * 0.15));
+    const inset = isSoft ? 6 : 4;
+    const x0 = rx + inset, y0 = ry + inset, x1 = rx + rw - inset, y1 = ry + rh - inset;
+    const w0 = Math.max(20, x1 - x0), h0 = Math.max(20, y1 - y0);
+    ctx.moveTo(x0, y0);
+    // 윗변 (왼 -> 오)
+    for (let i = 0; i < topN; i++) {
+      const sx = x0 + (w0 * i) / topN;
+      const ex = x0 + (w0 * (i + 1)) / topN;
+      const mx = (sx + ex) / 2;
+      const b = bulge * (i === 1 && topN === 3 ? 1.25 : 0.95);
+      ctx.quadraticCurveTo(mx, y0 - b * 1.45, ex, y0);
     }
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    // 오른변 (위 -> 아래)
+    for (let i = 0; i < sideN; i++) {
+      const sy = y0 + (h0 * i) / sideN;
+      const ey = y0 + (h0 * (i + 1)) / sideN;
+      const my = (sy + ey) / 2;
+      ctx.quadraticCurveTo(x1 + bulge * 1.55, my, x1, ey);
+    }
+    // 아랫변 (오 -> 왼)
+    for (let i = topN - 1; i >= 0; i--) {
+      const sx = x0 + (w0 * (i + 1)) / topN;
+      const ex = x0 + (w0 * i) / topN;
+      const mx = (sx + ex) / 2;
+      const b = bulge * (i === 1 && topN === 3 ? 1.2 : 0.95);
+      ctx.quadraticCurveTo(mx, y1 + b * 1.4, ex, y1);
+    }
+    // 왼변 (아래 -> 위)
+    for (let i = sideN - 1; i >= 0; i--) {
+      const sy = y0 + (h0 * (i + 1)) / sideN;
+      const ey = y0 + (h0 * i) / sideN;
+      const my = (sy + ey) / 2;
+      ctx.quadraticCurveTo(x0 - bulge * 1.55, my, x0, ey);
+    }
     ctx.closePath();
     return;
   }
@@ -1638,11 +1663,12 @@ function drawTextLayer(ctx, l) {
       ctx.stroke();
     }
     /* 말풍선 꼬리 */
-    const tailX = rx + rw * 0.56, tailY = ry + rh;
+    const cloudOffset = (shape === 'softcloud' || shape === 'cloud') ? Math.min(26, Math.max(14, rh * 0.16)) * 0.65 : 0;
+    const tailX = rx + rw * 0.62, tailY = ry + rh + cloudOffset;
     if (tail === 'thought') {
-      const r1 = Math.max(8, Math.min(18, rh * 0.14));
-      const r2 = Math.max(5, r1 * 0.58);
-      [[tailX, tailY + r1 * 1.45, r1], [tailX + r1 * 0.85, tailY + r1 * 2.95, r2]].forEach(([tx, ty, tr]) => {
+      const r1 = Math.max(9, Math.min(16, rh * 0.12));
+      const r2 = Math.max(5, r1 * 0.6);
+      [[tailX, tailY + r1 * 1.1, r1], [tailX + r1 * 0.9, tailY + r1 * 2.5, r2]].forEach(([tx, ty, tr]) => {
         ctx.beginPath();
         ctx.arc(tx, ty, tr, 0, Math.PI * 2);
         ctx.fill();
@@ -3650,13 +3676,13 @@ function addLayer() {
 function addBubbleLayer() {
   const p = page();
   const l = newLayer({
-    text: '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 42,
+    text: '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 40,
     color: '#111111', align: 'center', lh: 1.3, ls: 0,
-    x: Math.round(W * 0.22), y: Math.round(H * 0.19), w: Math.round(W * 0.56),
+    x: Math.round(W * 0.16), y: Math.round(H * 0.16), w: Math.round(W * 0.68),
     shadow: false,
     bgOn: true, bgShape: 'softcloud', bgTail: 'thought',
-    bgColor: '#ffffff', bgAlpha: 100, bgPadX: 54, bgPadY: 38,
-    bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 4
+    bgColor: '#ffffff', bgAlpha: 100, bgPadX: 54, bgPadY: 36,
+    bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 3.5
   });
   p.layers.push(l);
   selId = l.id;
@@ -4329,24 +4355,24 @@ function applyPageTemplate(kind) {
   if (kind === 'genz') {
     p.grad = { type: 'black', dir: 'down', opacity: 45, range: 35, color: '#000000', dim: 0 };
     const bubble = newLayer({
-      text: '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 42,
+      text: '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 40,
       color: '#111111', align: 'center', lh: 1.3, ls: 0,
-      x: Math.round(W * 0.22), y: Math.round(H * 0.16), w: Math.round(W * 0.56),
+      x: Math.round(W * 0.16), y: Math.round(H * 0.14), w: Math.round(W * 0.68),
       shadow: false,
       bgOn: true, bgShape: 'softcloud', bgTail: 'thought',
-      bgColor: '#ffffff', bgAlpha: 100, bgPadX: 52, bgPadY: 36,
-      bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 4
+      bgColor: '#ffffff', bgAlpha: 100, bgPadX: 54, bgPadY: 36,
+      bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 3.5
     });
     const sub = newLayer({
-      text: '서브타이틀을 적어요', font: 'allimjang', weight: 700, size: 36, color: '#ffffff',
+      text: '서브타이틀을 적어요', font: 'allimjang', weight: 400, size: 40, color: '#1f2418',
       align: 'left', lh: 1.15, ls: -0.5, opacity: 100, shadow: false,
-      x: M + 18, w: BOXW, y: Math.round(H * 0.65),
-      bgOn: true, bgShape: 'rect', bgTail: 'none', bgColor: '#e63946', bgAlpha: 100, bgRadius: 10, bgPadX: 22, bgPadY: 12
+      x: M, w: BOXW, y: Math.round(H * 0.635),
+      bgOn: true, bgShape: 'rect', bgTail: 'none', bgColor: '#e2f46e', bgAlpha: 96, bgRadius: 4, bgPadX: 16, bgPadY: 10
     });
     const ttl = newLayer({
-      text: '여기에 카드뉴스\n제목을 적어요', font: 'allimjang', weight: 700, size: 90, color: '#ffffff',
-      align: 'left', lh: 1.2, ls: -2.0, opacity: 100, shadow: true,
-      x: M, w: BOXW, y: Math.round(H * 0.72)
+      text: '여기에 카드뉴스\n제목을 적어요', font: 'allimjang', weight: 700, size: 94, color: '#ffffff',
+      align: 'left', lh: 1.18, ls: -2.0, opacity: 100, shadow: true,
+      x: M, w: BOXW, y: Math.round(H * 0.715)
     });
     p.layers = [bubble, sub, ttl];
     selId = bubble.id;
@@ -4978,23 +5004,23 @@ function batchBuildLayers(o, index, total, footerOn, style) {
   const mk = o2 => newLayer(o2);
   if (style === 'genz' && index === 0) {
     const bubble = mk({
-      text: o.body || '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 42,
+      text: o.body || '나 이렇게 귀여운데?', font: 'allimjang', weight: 400, size: 40,
       color: '#111111', align: 'center', lh: 1.3, ls: 0,
-      x: Math.round(W * 0.22), y: Math.round(H * 0.16), w: Math.round(W * 0.56),
+      x: Math.round(W * 0.16), y: Math.round(H * 0.14), w: Math.round(W * 0.68),
       shadow: false,
       bgOn: true, bgShape: 'softcloud', bgTail: 'thought',
-      bgColor: '#ffffff', bgAlpha: 100, bgPadX: 52, bgPadY: 36,
-      bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 4
+      bgColor: '#ffffff', bgAlpha: 100, bgPadX: 54, bgPadY: 36,
+      bgBorderOn: true, bgBorderColor: '#111111', bgBorderWidth: 3.5
     });
     const sub = o.badge ? mk({
-      text: o.badge, font: 'allimjang', weight: 700, size: 36, color: '#ffffff',
+      text: o.badge, font: 'allimjang', weight: 400, size: 40, color: '#1f2418',
       align: 'left', lh: 1.15, ls: -0.5, opacity: 100, shadow: false,
-      x: M + 18, w: BOXW, y: 0,
-      bgOn: true, bgShape: 'rect', bgTail: 'none', bgColor: '#e63946', bgAlpha: 100, bgRadius: 10, bgPadX: 22, bgPadY: 12
+      x: M, w: BOXW, y: 0,
+      bgOn: true, bgShape: 'rect', bgTail: 'none', bgColor: '#e2f46e', bgAlpha: 96, bgRadius: 4, bgPadX: 16, bgPadY: 10
     }) : null;
     const ttl = o.title ? mk({
-      text: o.title, font: 'allimjang', weight: 700, size: 90, color: '#ffffff',
-      align: 'left', lh: 1.2, ls: -2.0, opacity: 100, shadow: true,
+      text: o.title, font: 'allimjang', weight: 700, size: 94, color: '#ffffff',
+      align: 'left', lh: 1.18, ls: -2.0, opacity: 100, shadow: true,
       x: M, w: BOXW, y: 0
     }) : null;
     const th = l => textMetrics(l).h;
