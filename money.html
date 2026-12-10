@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>📒 김재희 님 가계부 · 302호</title>
+<title>📒 302호 가계부</title>
 <meta name="theme-color" content="#FFF9F7">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
@@ -438,8 +438,8 @@
   <div class="wrap topbar-in">
     <div class="avatar"><img src="assets/character.jpg" alt="가계부 캐릭터"></div>
     <div class="brand">
-      <b>김재희 님 가계부</b>
-      <span>302호 · 한눈에 살림 정리</span>
+      <b>302호 가계부</b>
+      <span>한눈에 살림 정리</span>
     </div>
     <div class="grow"></div>
     <button class="icon-btn" id="btnData" aria-label="데이터 관리">⋯</button>
@@ -462,8 +462,8 @@
   <section class="view" id="view-overview">
     <div class="card hero">
       <div>
-        <span class="hero-kicker" id="heroKicker">2026년 12월 · 302호 가계부</span>
-        <h1>재희 님,<br>한눈에 다 모았어요</h1>
+        <span class="hero-kicker" id="heroKicker">2026년 12월</span>
+        <h1>302호 가계부</h1>
         <p class="hero-sub">기록은 알아서 합산되고, 들어올 돈과 나갈 돈은 따로 정리해뒀어요.</p>
         <div class="hero-chips" id="heroChips"></div>
       </div>
@@ -854,7 +854,7 @@
     var fs = fixedStats();
     var total = accTotal();
 
-    $("#heroKicker").textContent = monthLabel(k) + " · 302호 가계부";
+    $("#heroKicker").textContent = monthLabel(k);
     $("#heroChips").innerHTML =
       '<span class="chip">📒 기록 ' + mm.count + "건</span>" +
       '<span class="chip">💰 미입금 ' + ss.wait.length + "건</span>" +
