@@ -893,7 +893,7 @@
       return '<div class="row">' +
         '<i class="dot" style="background:#EE9DBF"></i>' +
         '<div class="row-main"><b>' + esc(x.name) + "</b>" +
-        "<span>" + (x.due ? dateLabel(x.due) + " · " : "") + esc(x.note || "입금예정") + "</span></div>" +
+        "<span>" + [x.due ? dateLabel(x.due) : "", x.note || ""].filter(Boolean).join(" · ") + "</span></div>" +
         (x.due ? '<span class="tag dday">' + dday(x.due) + "</span>" : "") +
         '<div class="row-amt in">' + w(x.net) + "원</div>" +
       "</div>";
