@@ -703,8 +703,8 @@
       settlements: [
         {id:"s1", name:"하림 오드그로서",       gross:150000, net:145050, status:"done", paidDate:"2026-12-10", due:"",           note:"원고료 · 3.3% 공제 후 입금"},
         {id:"s2", name:"온작 알곤이 동태탕",    gross:350000, net:338450, status:"wait", paidDate:"",           due:"2026-12-11", note:"12/11~12 업로드 예정"},
-        {id:"s3", name:"11월 K-패스 환급",      gross:17232,  net:17232,  status:"wait", paidDate:"",           due:"2026-12-19", note:"12/19 예정"},
-        {id:"s4", name:"12월 네이버 메이트",    gross:290100, net:290100, status:"wait", paidDate:"",           due:"2026-12-30", note:"12/30 예정"}
+        {id:"s3", name:"11월 K-패스 환급",      gross:17232,  net:17232,  status:"wait", paidDate:"",           due:"2026-12-19", note:""},
+        {id:"s4", name:"12월 네이버 메이트",    gross:290100, net:290100, status:"wait", paidDate:"",           due:"2026-12-30", note:"12월분"}
       ],
       fixed: [
         {id:"f1", name:"카뱅 AI 목표적금",   amount:41674, paid:false},
@@ -1032,7 +1032,7 @@
     $("#settlePendingSub").textContent = "실수령 예상 " + w(ss.pendingNet) + "원 · " + ss.wait.length + "건";
     $("#settleSide").innerHTML =
       '<div><span>입금완료</span><b style="color:var(--mint)">' + w(ss.doneNet) + "원</b></div>" +
-      '<div><span>이번 달 입금</span><b>' + ss.done.length + "건</b></div>" +
+      '<div><span>완료 건수</span><b>' + ss.done.length + "건</b></div>" +
       '<div><span>예정 건수</span><b>' + ss.wait.length + "건</b></div>";
 
     var rows = state.settlements.slice().sort(function(a, b){
