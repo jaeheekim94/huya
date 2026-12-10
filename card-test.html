@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카드실적 테스트</title>
+<meta name="theme-color" content="#FFF7F4">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFE9F1'/%3E%3Cellipse cx='32' cy='36' rx='19' ry='17' fill='%23FFFDF9'/%3E%3Cpath d='M17 26c-2-7-3-13-1-14 2-1 8 3 13 8M47 26c2-7 3-13 1-14-2-1-8 3-13 8' fill='%23FFFDF9' stroke='%236D4E58' stroke-width='1.5'/%3E%3Cellipse cx='25' cy='36' rx='2.3' ry='3' fill='%234A3038'/%3E%3Cellipse cx='39' cy='36' rx='2.3' ry='3' fill='%234A3038'/%3E%3Cellipse cx='19.5' cy='43' rx='4' ry='2.4' fill='%23F6A8BC'/%3E%3Cellipse cx='44.5' cy='43' rx='4' ry='2.4' fill='%23F6A8BC'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FFF7F4;
+    --ink:#4B3A42;
+    --ink2:#7A626C;
+    --muted:#A79199;
+    --line:#F2DEE6;
+    --pink:#EE6F93;
+    --pink-soft:#FDE3EB;
+    --pink-deep:#D2547A;
+    --mint-bg:#EAF8F1; --mint-deep:#4E9C7C;
+    --butter-bg:#FFF9E8; --butter-deep:#B8862B;
+    --sky-bg:#EEF8FE; --sky-deep:#4C8FB8;
+    --lilac-bg:#F4F1FD; --lilac-deep:#7F72BE;
+    --r:22px;
+    --shadow:0 22px 44px -34px rgba(150,95,112,.45);
+    --shadow-2:0 14px 30px -24px rgba(150,95,112,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    background-image:
+      radial-gradient(1100px 520px at 18% -8%, #FFEFF5 0%, rgba(255,239,245,0) 62%),
+      radial-gradient(900px 460px at 102% 2%, #EDF6FF 0%, rgba(237,246,255,0) 58%),
+      radial-gradient(700px 420px at 50% 108%, #FFF6E3 0%, rgba(255,246,227,0) 60%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.4;
+  }
+  button,input{font-family:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 14px 44px}
+  svg text{font-family:inherit;font-weight:800;letter-spacing:-.03em}
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;gap:11px;padding:2px 2px 13px}
+  .avatar{width:47px;height:47px;flex:0 0 auto;border-radius:16px;overflow:hidden;border:1.5px solid #F6D3DF;box-shadow:0 8px 18px -14px rgba(180,110,130,.7);background:#FFE9F1}
+  .avatar svg{display:block;width:100%;height:100%}
+  .title{min-width:0}
+  .title .ymd{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .title h1{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+  .tag{font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#C2748C;background:#FDE7EE;border:1px solid #F6D3DE;border-radius:999px;padding:2px 6px;line-height:1.5}
+  .add{
+    margin-left:auto;flex:0 0 auto;border:1.5px solid #F0A9BE;
+    background:linear-gradient(180deg,#FB9DB8,#EF759A);
+    color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+    padding:9px 14px;border-radius:14px;
+    box-shadow:0 10px 20px -12px rgba(226,96,127,.95);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .add:active{transform:translateY(1px) scale(.99)}
+
+  /* ---------- summary ---------- */
+  .summary{background:#fff;border:1.5px solid #F4DEE7;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .hero{background:linear-gradient(180deg,#FFF2F7 0%,#FFE6F0 100%);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#F7C7D8 1px, transparent 1.2px);background-size:16px 16px;opacity:.22;pointer-events:none}
+  .hero svg{position:relative;z-index:1;display:block;width:100%;height:auto}
+  .stats{display:grid;grid-template-columns:1.22fr 1fr .78fr;gap:2px;padding:14px 12px 12px}
+  .stat{position:relative;padding:0 10px;border-left:1px dashed #F0DAE3;min-width:0}
+  .stat:first-child{border-left:0;padding-left:2px}
+  .stat span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:-.02em;white-space:nowrap}
+  .stat strong{display:block;font-size:clamp(13px,3.9vw,18px);font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:var(--ink)}
+  .stat strong.accent{color:#E2607F}
+  .sumnote{margin:0;padding:9px 15px 11px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:600;color:#9B858E;letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 2px 11px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1.5px solid #EFD5DF;background:#fff;color:#8C727C;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    padding:7px 11px;border-radius:12px;transition:.16s ease;
+  }
+  .tab.on{background:#FCE3EC;border-color:#F6BFD0;color:#C4567A;box-shadow:0 6px 14px -10px rgba(226,96,127,.9)}
+
+  /* ---------- guide ---------- */
+  .guide{display:flex;align-items:center;gap:9px;background:#FFFCF3;border:1.5px solid #F3E6C9;border-radius:18px;padding:8px 11px 8px 8px;margin-bottom:12px;box-shadow:0 10px 22px -20px rgba(180,140,80,.55)}
+  .guide .mini{width:36px;height:36px;flex:0 0 auto}
+  .guide p{margin:0;font-size:11.5px;line-height:1.45;font-weight:600;color:#8B7570;letter-spacing:-.02em;word-break:keep-all}
+  .guide b{color:#B9853A;font-weight:800}
+
+  /* ---------- board ---------- */
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .board.single{grid-template-columns:1fr}
+  .board.single .cbody{padding:14px 16px 16px;gap:6px}
+  .board.single .cname{font-size:12.5px}
+  .board.single .camount{font-size:21px}
+  .board.single .camount span{font-size:12px}
+  .board.single .cfoot,.board.single .crem{font-size:11.5px}
+  .board.single .bar{height:9px}
+  .card{background:#fff;border:1.5px solid #F2DEE6;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-2);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+  .banner{position:relative;aspect-ratio:200/104;overflow:hidden;background:#FDF4F7}
+  .banner svg{display:block;width:100%;height:100%}
+  .badge{position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:#5E4A52;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);padding:3px 7px;border-radius:999px;backdrop-filter:blur(4px);box-shadow:0 3px 8px -4px rgba(120,80,90,.4)}
+  .cbody{padding:10px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .cname{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#8E7680;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+  .dot.mint{background:#7FC7A8}.dot.butter{background:#E5B85C}.dot.sky{background:#7FB6D9}.dot.lilac{background:#A79BDD}
+  .camount{font-size:15.5px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;line-height:1.25}
+  .camount span{font-size:10.5px;font-weight:600;color:#B09AA3;letter-spacing:-.02em}
+  .bar{height:7px;border-radius:99px;background:#F6E9EE;overflow:hidden;margin-top:1px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F9A8C0,#EE6F93);transition:width .45s cubic-bezier(.2,.7,.3,1)}
+  .card.mint .bar i{background:linear-gradient(90deg,#A6E0C6,#63B893)}
+  .card.butter .bar i{background:linear-gradient(90deg,#FBE1A0,#E1B453)}
+  .card.sky .bar i{background:linear-gradient(90deg,#B4DAF0,#6FAED4)}
+  .card.lilac .bar i{background:linear-gradient(90deg,#CFC6F2,#9C8FD6)}
+  .cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.8px;font-weight:700;color:#A38C95;letter-spacing:-.02em}
+  .cfoot b{font-weight:800;white-space:nowrap;color:var(--pink-deep)}
+  .card.mint .cfoot b{color:var(--mint-deep)}
+  .card.butter .cfoot b{color:var(--butter-deep)}
+  .card.sky .cfoot b{color:var(--sky-deep)}
+  .card.lilac .cfoot b{color:var(--lilac-deep)}
+  .crem{font-size:9.8px;font-weight:600;color:#B39CA5;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- records ---------- */
+  .records{background:#fff;border:1.5px solid #F2DEE6;border-radius:22px;padding:4px 14px 10px;box-shadow:var(--shadow-2)}
+  .rechead{display:flex;align-items:center;justify-content:space-between;padding:10px 0 6px}
+  .rechead h2{font-size:14px;font-weight:800;letter-spacing:-.04em}
+  .rechead h2 span{color:#B39CA5;font-size:10.5px;font-weight:600;margin-left:3px}
+  .ghost{border:1px solid #EFD5DF;background:#FFF8FB;color:#9B7F8A;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:10px}
+  #recList{list-style:none}
+  .rec{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px dashed #F3E2E9}
+  .rec:first-child{border-top:0}
+  .recDate{width:38px;flex:0 0 auto;font-size:9.5px;color:#B39CA5;font-weight:700;letter-spacing:-.02em}
+  .recMain{flex:1;min-width:0}
+  .recMain b{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recMain span{display:block;font-size:9.5px;color:#AD96A0;margin-top:1px;letter-spacing:-.02em}
+  .recAmt{font-size:12.5px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+  .recDel{width:22px;height:22px;flex:0 0 auto;border:0;background:#F7F3F5;color:#A08A94;border-radius:8px;font-size:12px;line-height:1;display:grid;place-items:center}
+  .recDel:hover{background:#F0E9ED}
+  .empty{padding:24px 10px 20px;text-align:center;color:#AE97A1;font-size:11.5px;line-height:1.65;font-weight:600}
+  .empty svg{width:52px;height:52px;display:block;margin:0 auto 7px}
+
+  /* ---------- footer ---------- */
+  .foot{display:flex;align-items:center;justify-content:center;gap:8px;padding:20px 4px 4px;color:#B29CA5;font-size:10px;font-weight:600;letter-spacing:-.02em;text-align:center;word-break:keep-all}
+  .foot svg{width:30px;height:30px;flex:0 0 auto}
+
+  /* ---------- modal ---------- */
+  .backdrop{position:fixed;inset:0;background:rgba(74,50,60,.30);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .18s ease}
+  .sheet{width:100%;max-width:430px;background:#FFFBF9;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(90,60,70,.2);animation:up .26s cubic-bezier(.2,.8,.3,1)}
+  .sheet h3{font-size:17px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+  .sheet .hint{margin:0 0 14px;font-size:11px;font-weight:600;color:#A38C95;letter-spacing:-.02em;line-height:1.5}
+  .field{margin-bottom:11px}
+  .field>label{display:block;font-size:11px;font-weight:700;color:#8E7680;margin-bottom:5px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:5px;border:1.5px solid #EFD5DF;background:#fff;padding:6px 10px;border-radius:11px;font-size:11.5px;font-weight:700;color:#8C727C;transition:.15s ease}
+  .chip.on{border-color:#F2A9BE;background:#FDE7EE;color:#C4567A}
+  .input{width:100%;border:1.5px solid #EED8E1;background:#fff;border-radius:13px;padding:11px 12px;font-size:14px;font-weight:700;color:var(--ink);outline:none;letter-spacing:-.02em;appearance:none}
+  .input:focus{border-color:#F2A9BE;box-shadow:0 0 0 3px #FDE7EE}
+  .input::placeholder{color:#C7B4BC;font-weight:600}
+  .amountWrap{position:relative}
+  .amountWrap .won{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:#B39CA5}
+  .amountWrap .input{padding-right:30px}
+  .row2{display:flex;gap:9px}
+  .row2>*{flex:1;min-width:0}
+  .err{margin:0 0 8px;font-size:11px;font-weight:700;color:#D45B72;min-height:14px;line-height:1.3}
+  .actions{display:flex;gap:9px;margin-top:4px}
+  .btn{flex:1;border:0;border-radius:14px;padding:13px 10px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .btn.primary{background:linear-gradient(180deg,#F48BA8,#EA6A8F);color:#fff;box-shadow:0 12px 22px -14px rgba(226,96,127,1)}
+  .btn.secondary{background:#F7EEF2;color:#8E7680}
+  .btn.danger{background:linear-gradient(180deg,#EA7695,#D95477);color:#fff;box-shadow:0 12px 22px -14px rgba(210,84,119,1)}
+  @keyframes up{from{transform:translateY(22px);opacity:.55}to{transform:none;opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#4B3A42;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:-.02em;padding:10px 14px;border-radius:999px;display:flex;gap:12px;align-items:center;z-index:60;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);max-width:calc(100vw - 32px);white-space:nowrap}
+  .toast button{border:0;background:none;color:#FFC8D9;font-weight:800;font-size:11.5px;padding:0}
+
+  @media (min-width:560px){
+    .wrap{padding:26px 20px 56px}
+    .backdrop{align-items:center;padding:24px}
+    .sheet{border-radius:26px;padding-bottom:18px}
+    .top{padding-bottom:16px}
+    .top h1{font-size:21px}
+    .card:hover{transform:translateY(-2px);box-shadow:0 20px 34px -24px rgba(150,95,112,.6)}
+  }
+  @media (min-width:700px){
+    .board{gap:14px}
+    .cbody{padding:12px 14px 13px;gap:6px}
+    .camount{font-size:18px}
+    .cname{font-size:11.5px}
+    .cfoot,.crem{font-size:10.5px}
+    .stats{padding:16px 18px 14px}
+    .stat span{font-size:11px}
+    .sumnote{font-size:11px;padding:10px 20px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared gradients / filters -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3FBF7"/><stop offset="1" stop-color="#DFF3E9"/></linearGradient>
+    <linearGradient id="gButter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBEE"/><stop offset="1" stop-color="#FCEBC7"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FAFF"/><stop offset="1" stop-color="#DCEFFA"/></linearGradient>
+    <linearGradient id="gLilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F5FF"/><stop offset="1" stop-color="#E7E1F9"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4F8"/><stop offset="1" stop-color="#FFE3EE"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- header -->
+  <header class="top">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#FFE7F0"/>
+        <circle cx="14" cy="17" r="9" fill="#FFF6FA" opacity=".9"/>
+        <circle cx="52" cy="50" r="12" fill="#FFF6FA" opacity=".7"/>
+        <g stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M17 27c-2.5-7-3.5-13-1.4-14.2 2-1.2 8 2.6 13 7.8" fill="#FFFDF9"/>
+          <path d="M47 27c2.5-7 3.5-13 1.4-14.2-2-1.2-8 2.6-13 7.8" fill="#FFFDF9"/>
+          <path d="M19.6 22.6c-1.2-4-1.7-7-.9-7.5.8-.5 3.9 1.5 7 4.3" fill="#F8C6D4" stroke="none"/>
+          <path d="M44.4 22.6c1.2-4 1.7-7 .9-7.5-.8-.5-3.9 1.5-7 4.3" fill="#F8C6D4" stroke="none"/>
+          <ellipse cx="32" cy="36" rx="19" ry="17.5" fill="#FFFDF9"/>
+          <ellipse cx="25" cy="36" rx="2.3" ry="3" fill="#4A3038" stroke="none"/>
+          <ellipse cx="39" cy="36" rx="2.3" ry="3" fill="#4A3038" stroke="none"/>
+          <circle cx="24.2" cy="34.8" r=".9" fill="#fff" stroke="none"/>
+          <circle cx="38.2" cy="34.8" r=".9" fill="#fff" stroke="none"/>
+          <ellipse cx="19.5" cy="43" rx="4" ry="2.4" fill="#F6A8BC" stroke="none" opacity=".65"/>
+          <ellipse cx="44.5" cy="43" rx="4" ry="2.4" fill="#F6A8BC" stroke="none" opacity=".65"/>
+          <path d="M30.6 40.4h2.8L32 42.3z" fill="#E98BA1" stroke="none"/>
+          <path d="M29 43.6c.6 1.5 2 1.5 2.6 0M33.4 43.6c.6 1.5 2 1.5 2.6 0" fill="none" stroke-width="1.1"/>
+          <path d="M14.5 38.5l4.5 1M14 44.5l4.6-.8M49.5 38.5l-4.5 1M50 44.5l-4.6-.8" fill="none" stroke-width=".9" opacity=".55"/>
+        </g>
+        <path d="M47 12l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FFF2B8"/>
+      </svg>
+    </div>
+    <div class="title">
+      <span class="ymd">2026.12</span>
+      <h1>카드실적 <span class="tag">TEST</span></h1>
+    </div>
+    <button class="add" id="openAdd" type="button" aria-haspopup="dialog">+ 기록</button>
+  </header>
+
+  <!-- summary -->
+  <section class="summary" aria-labelledby="sumTitle">
+    <h2 id="sumTitle" hidden>이번 달 요약</h2>
+    <div class="hero">
+      <svg viewBox="0 0 360 160" role="img" aria-label="카드를 든 고양이 캐릭터가 실적을 채우자고 말하는 그림">
+        <ellipse cx="252" cy="148" rx="122" ry="17" fill="#F8CFDE" opacity=".55"/>
+        <g fill="#FFFFFF" opacity=".8">
+          <ellipse cx="316" cy="34" rx="24" ry="10"/>
+          <ellipse cx="335" cy="27" rx="14" ry="8"/>
+          <ellipse cx="206" cy="128" rx="18" ry="7" opacity=".55"/>
+        </g>
+        <g fill="#FBD3E2">
+          <path d="M210 34l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z"/>
+          <path d="M330 92l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7z" opacity=".85"/>
+          <path d="M196 70l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z" opacity=".7"/>
+        </g>
+        <g fill="#CBE9DC">
+          <path d="M72 126l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z"/>
+          <path d="M178 112l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" opacity=".9"/>
+        </g>
+
+        <!-- speech bubble -->
+        <path d="M148 82l9 20 15-22z" fill="#FFFDFB" stroke="#EFC9D6" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="22" y="18" width="180" height="62" rx="20" fill="#FFFDFB" stroke="#EFC9D6" stroke-width="1.5"/>
+        <text x="112" y="44" text-anchor="middle" font-size="15" fill="#6D4E58">실적 채우러</text>
+        <text x="112" y="65" text-anchor="middle" font-size="15" fill="#6D4E58">같이 가자!</text>
+        <circle cx="34" cy="33" r="2.2" fill="#F7C8D8"/>
+        <circle cx="190" cy="66" r="2.2" fill="#F7C8D8"/>
+
+        <!-- tail -->
+        <path d="M288 140c22 7 34-6 27-17" fill="none" stroke="#6D4E58" stroke-width="13" stroke-linecap="round"/>
+        <path d="M288 140c22 7 34-6 27-17" fill="none" stroke="#FFFDF9" stroke-width="9.5" stroke-linecap="round"/>
+
+        <!-- body -->
+        <g stroke="#6D4E58" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="258" cy="126" rx="36" ry="28" fill="#FFFDF9"/>
+          <ellipse cx="258" cy="132" rx="22" ry="17" fill="#FFF5E9" stroke="none"/>
+          <ellipse cx="242" cy="150" rx="10" ry="5.5" fill="#FFFDF9"/>
+          <ellipse cx="274" cy="150" rx="10" ry="5.5" fill="#FFFDF9"/>
+          <!-- ears -->
+          <path d="M232 62c-5-12-7-20-4-21.5 3-1.5 11 3 18 10" fill="#FFFDF9"/>
+          <path d="M284 62c5-12 7-20 4-21.5-3-1.5-11 3-18 10" fill="#FFFDF9"/>
+          <path d="M233 55c-3-8-4-13-2.6-13.6 1.5-.6 6.6 2.5 11.4 6.8" fill="#F8C6D4" stroke="none"/>
+          <path d="M283 55c3-8 4-13 2.6-13.6-1.5-.6-6.6 2.5-11.4 6.8" fill="#F8C6D4" stroke="none"/>
+          <ellipse cx="258" cy="72" rx="33" ry="30" fill="#FFFDF9"/>
+          <!-- face -->
+          <ellipse cx="245" cy="72" rx="2.7" ry="3.5" fill="#4A3038" stroke="none"/>
+          <ellipse cx="271" cy="72" rx="2.7" ry="3.5" fill="#4A3038" stroke="none"/>
+          <circle cx="244.1" cy="70.7" r="1" fill="#fff" stroke="none"/>
+          <circle cx="270.1" cy="70.7" r="1" fill="#fff" stroke="none"/>
+          <ellipse cx="236" cy="82" rx="6" ry="3.4" fill="#F8AFC0" stroke="none" opacity=".6"/>
+          <ellipse cx="280" cy="82" rx="6" ry="3.4" fill="#F8AFC0" stroke="none" opacity=".6"/>
+          <path d="M255.9 78.6h4.2L258 81.4z" fill="#E98BA1" stroke="none"/>
+          <path d="M252.6 83.2c.9 2 2.7 2 3.6 0M259.8 83.2c.9 2 2.7 2 3.6 0" fill="none" stroke-width="1.2"/>
+          <path d="M225 74l-8 2M225 80l-8-1M291 74l8 2M291 80l8-1" fill="none" stroke-width="1" opacity=".45"/>
+          <!-- beanie -->
+          <path d="M226 57c2-19 14-29 32-29s30 10 32 29c-18 7-46 7-64 0z" fill="#A9DEC6"/>
+          <path d="M240 40c5-6 11-9 18-9s13 3 18 9" fill="none" stroke="#8ACBAE" stroke-width="2" opacity=".8"/>
+          <rect x="223" y="54" width="70" height="11" rx="5.5" fill="#8FD0B5"/>
+          <path d="M232 54v11M244 54v11M258 54v11M272 54v11M284 54v11" stroke="#77BE9F" stroke-width="1.2" opacity=".7"/>
+          <circle cx="258" cy="27" r="9" fill="#FFD9E4"/>
+          <path d="M254 24c1.6-1.6 3-1.6 4 0" fill="none" stroke="#F5B6C8" stroke-width="1.3"/>
+          <!-- scarf -->
+          <rect x="236" y="94" width="44" height="10" rx="5" fill="#F9C9D8"/>
+          <path d="M236 99h44" stroke="#F0AFC2" stroke-width="1.2" opacity=".8"/>
+          <!-- card in paws -->
+          <ellipse cx="237" cy="120" rx="9" ry="6" fill="#FFFDF9" transform="rotate(-14 237 120)"/>
+          <ellipse cx="279" cy="120" rx="9" ry="6" fill="#FFFDF9" transform="rotate(14 279 120)"/>
+          <g transform="rotate(-7 258 116)">
+            <rect x="240" y="103" width="37" height="25" rx="4.5" fill="#FFD9E5"/>
+            <path d="M246 112h12" stroke="#E58FA9" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M246 118h8" stroke="#EEB8C9" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="269" cy="116" r="3" fill="#F49BB4" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>이번 달 사용</span><strong id="sumSpent">0원</strong></div>
+      <div class="stat"><span>예상 혜택</span><strong class="accent" id="sumBenefit">0원</strong></div>
+      <div class="stat"><span>남은 미션</span><strong id="sumLeft">0개</strong></div>
+    </div>
+    <p class="sumnote" id="sumNote">기록을 불러오는 중…</p>
+  </section>
+
+  <!-- tabs -->
+  <nav class="tabs" id="tabs" aria-label="카드 선택">
+    <button class="tab on" type="button" data-tab="all">한눈에</button>
+    <button class="tab" type="button" data-tab="hyundai">현대</button>
+    <button class="tab" type="button" data-tab="samsung">삼성</button>
+    <button class="tab" type="button" data-tab="shinhan">신한</button>
+    <button class="tab" type="button" data-tab="woori">우리</button>
+    <button class="tab" type="button" data-tab="record">기록</button>
+  </nav>
+
+  <!-- guide -->
+  <div class="guide" id="guide">
+    <div class="mini" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="19" fill="#FFF3D8"/>
+        <g stroke="#6D4E58" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="13" cy="14" r="3.6" fill="#FFF7E6"/>
+          <circle cx="27" cy="14" r="3.6" fill="#FFF7E6"/>
+          <ellipse cx="20" cy="21" rx="12.5" ry="11.5" fill="#FFF9EC"/>
+          <ellipse cx="16" cy="20" rx="1.6" ry="2.1" fill="#4A3038" stroke="none"/>
+          <ellipse cx="24" cy="20" rx="1.6" ry="2.1" fill="#4A3038" stroke="none"/>
+          <ellipse cx="11.6" cy="25" rx="2.6" ry="1.6" fill="#F8AFC0" stroke="none" opacity=".7"/>
+          <ellipse cx="28.4" cy="25" rx="2.6" ry="1.6" fill="#F8AFC0" stroke="none" opacity=".7"/>
+          <path d="M19 23h2l-1 1.4z" fill="#E98BA1" stroke="none"/>
+          <path d="M17.7 26.4c.5 1.1 1.5 1.1 2 0M20.9 26.4c.5 1.1 1.5 1.1 2 0" fill="none" stroke-width=".9"/>
+        </g>
+        <path d="M33 10l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#F7C16E"/>
+      </svg>
+    </div>
+    <p id="guideText">목표까지 남은 금액을 계산하고 있어요.</p>
+  </div>
+
+  <!-- cards -->
+  <div class="board" id="board" aria-live="polite"></div>
+
+  <!-- records -->
+  <section class="records" id="records" hidden aria-labelledby="recTitle">
+    <div class="rechead">
+      <h2 id="recTitle">기록 <span id="recCount">0건</span></h2>
+      <button class="ghost" id="resetBtn" type="button">초기화</button>
+    </div>
+    <ul id="recList"></ul>
+  </section>
+
+  <footer class="foot">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#FFF1F6"/>
+      <g stroke="#6D4E58" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 12c-3-6-2.6-9 0-9s3 3 4 9" fill="#FFFDF9"/>
+        <path d="M25 12c3-6 2.6-9 0-9s-3 3-4 9" fill="#FFFDF9"/>
+        <path d="M15.8 10.4c-1.4-3.4-1-5.2.1-5.2 1 0 1.6 1.8 2.2 5" fill="#F8C6D4" stroke="none"/>
+        <ellipse cx="20" cy="22" rx="11.5" ry="11" fill="#FFFDF9"/>
+        <ellipse cx="16.4" cy="21.5" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>
+        <ellipse cx="23.6" cy="21.5" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>
+        <ellipse cx="12.6" cy="26" rx="2.4" ry="1.5" fill="#F8AFC0" stroke="none" opacity=".7"/>
+        <ellipse cx="27.4" cy="26" rx="2.4" ry="1.5" fill="#F8AFC0" stroke="none" opacity=".7"/>
+        <path d="M19.6 24.4h1.6l-.8 1.2z" fill="#E98BA1" stroke="none"/>
+        <path d="M18.4 27c.5 1 1.4 1 1.9 0M20.7 27c.5 1 1.4 1 1.9 0" fill="none" stroke-width=".8"/>
+      </g>
+    </svg>
+    <span>테스트용 데모 페이지예요 · 실제 카드 정보가 아니고, 기록은 이 브라우저에만 저장돼요.</span>
+  </footer>
+</div>
+
+<!-- add modal -->
+<div class="backdrop" id="addModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <h3 id="addTitle">+ 기록</h3>
+    <p class="hint">이번 달 카드 지출을 남겨보세요. 저장하면 실적과 혜택이 바로 다시 계산돼요.</p>
+    <form id="addForm" novalidate>
+      <div class="field">
+        <label>카드</label>
+        <div class="chips" id="cardChips"></div>
+      </div>
+      <div class="field">
+        <label for="fAmount">금액</label>
+        <div class="amountWrap">
+          <input class="input" id="fAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="won">원</span>
+        </div>
+      </div>
+      <div class="field row2">
+        <div>
+          <label for="fMemo">내용</label>
+          <input class="input" id="fMemo" type="text" maxlength="24" autocomplete="off" placeholder="예: 이마트">
+        </div>
+        <div>
+          <label for="fDate">날짜</label>
+          <input class="input" id="fDate" type="date" min="2026-12-01" max="2026-12-31">
+        </div>
+      </div>
+      <p class="err" id="addErr" role="alert"></p>
+      <div class="actions">
+        <button class="btn secondary" type="button" data-close="addModal">취소</button>
+        <button class="btn primary" type="submit">기록 추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- reset modal -->
+<div class="backdrop" id="resetModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <h3 id="resetTitle">기록을 초기화할까요?</h3>
+    <p class="hint">추가한 기록이 모두 지워지고 처음 데모 기록으로 돌아가요. 이 브라우저에만 저장된 내용이라 되돌릴 수 없어요.</p>
+    <div class="actions">
+      <button class="btn secondary" type="button" data-close="resetModal">취소</button>
+      <button class="btn danger" type="button" id="confirmReset">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastUndo" hidden>되돌리기</button>
+</div>
+
+<noscript><p style="padding:20px;text-align:center;font-size:13px">이 테스트 페이지는 기록 계산을 위해 자바스크립트를 사용해요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORE_KEY = 'card_test_demo_v1';
+
+  var CARDS = [
+    { id:'hyundai', brand:'현대', name:'현대 M E-seller', target:2000000, rate:0.05, kind:'P', cap:40000, theme:'mint', rateLabel:'5% 적립' },
+    { id:'samsung', brand:'삼성', name:'삼성 BIZ iD', target:280000, rate:0.01, kind:'W', theme:'butter', rateLabel:'1% 캐시백' },
+    { id:'shinhan', brand:'신한', name:'신한 Deep Oil', target:700000, rate:0.03, kind:'W', theme:'sky', rateLabel:'주유 3% 적립' },
+    { id:'woori', brand:'우리', name:'우리 스카이패스', target:3320000, rate:0, kind:'M', theme:'lilac', rateLabel:'1,000원당 1마일' }
+  ];
+
+  var DEFAULT_RECORDS = [
+    { id:'d1', cardId:'shinhan', amount:180000, memo:'GS칼텍스', date:'2026-12-01' },
+    { id:'d2', cardId:'hyundai', amount:128400, memo:'이마트', date:'2026-12-02' },
+    { id:'d3', cardId:'hyundai', amount:92138, memo:'쿠팡', date:'2026-12-05' },
+    { id:'d4', cardId:'shinhan', amount:146845, memo:'SK에너지', date:'2026-12-06' },
+    { id:'d5', cardId:'woori', amount:332110, memo:'롯데백화점', date:'2026-12-08' },
+    { id:'d6', cardId:'hyundai', amount:240000, memo:'한샘', date:'2026-12-09' },
+    { id:'d7', cardId:'shinhan', amount:100000, memo:'S-OIL', date:'2026-12-10' }
+  ];
+
+  var board = document.getElementById('board');
+  var recordsEl = document.getElementById('records');
+  var recList = document.getElementById('recList');
+  var recCount = document.getElementById('recCount');
+  var tabsEl = document.getElementById('tabs');
+  var addModal = document.getElementById('addModal');
+  var resetModal = document.getElementById('resetModal');
+  var addForm = document.getElementById('addForm');
+  var amountInput = document.getElementById('fAmount');
+  var memoInput = document.getElementById('fMemo');
+  var dateInput = document.getElementById('fDate');
+  var addErr = document.getElementById('addErr');
+  var cardChips = document.getElementById('cardChips');
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastUndo = document.getElementById('toastUndo');
+
+  var records = loadRecords();
+  var activeTab = 'all';
+  var selectedCard = 'hyundai';
+  var lastDeleted = null;
+  var toastTimer = null;
+  var lastFocused = null;
+
+  /* ---------- utils ---------- */
+  function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function monthDefaultDate(){
+    var t = todayISO();
+    return t.indexOf('2026-12') === 0 ? t : '2026-12-11';
+  }
+  function daysLeft(){
+    var end = new Date(2026, 11, 31, 23, 59, 59);
+    var diff = Math.ceil((end.getTime() - Date.now()) / 86400000);
+    return diff > 0 ? diff : 0;
+  }
+  function targetLabel(n){
+    if (n >= 10000 && n % 10000 === 0) return (n / 10000) + '만';
+    return won(n);
+  }
+  function cardById(id){
+    for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i];
+    return CARDS[0];
+  }
+  function cloneDefaults(){
+    return DEFAULT_RECORDS.map(function(r){
+      return { id:r.id, cardId:r.cardId, amount:r.amount, memo:r.memo, date:r.date };
+    });
+  }
+  function loadRecords(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.records)) {
+          return parsed.records.filter(function(r){
+            return r && typeof r.amount === 'number' && cardById(r.cardId);
+          }).map(function(r){
+            return {
+              id: String(r.id || ('r' + Math.random().toString(36).slice(2))),
+              cardId: cardById(r.cardId).id,
+              amount: Math.round(r.amount),
+              memo: String(r.memo || ''),
+              date: String(r.date || monthDefaultDate()).slice(0, 10)
+            };
+          });
+        }
+      }
+    } catch (e) { /* 저장값이 깨져 있으면 데모 기록으로 시작 */ }
+    return cloneDefaults();
+  }
+  function saveRecords(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, records: records }));
+    } catch (e) { /* 저장이 막혀도 화면 계산은 계속 */ }
+  }
+  function spentOf(id){
+    return records.reduce(function(sum, r){ return r.cardId === id ? sum + r.amount : sum; }, 0);
+  }
+  function benefitOf(card){
+    var spent = spentOf(card.id);
+    if (card.kind === 'M') return Math.floor(spent / 1000);
+    var v = Math.round(spent * card.rate);
+    if (card.kind === 'P' && card.cap) v = Math.min(v, card.cap);
+    return v;
+  }
+  function benefitLabel(card){
+    var v = benefitOf(card);
+    if (card.kind === 'P') return '예상 ' + won(v) + 'P';
+    if (card.kind === 'M') return won(v) + '마일';
+    return '예상 ' + won(v) + '원';
+  }
+  function noteLabel(card){
+    var v = benefitOf(card);
+    if (card.kind === 'P') return card.brand + ' ' + won(v) + 'P';
+    if (card.kind === 'M') return card.brand + ' ' + won(v) + '마일';
+    return card.brand + ' ' + won(v) + '원';
+  }
+  function weekday(dateStr){
+    var names = ['일','월','화','수','목','금','토'];
+    var d = new Date(dateStr + 'T00:00:00');
+    return isNaN(d.getTime()) ? '' : names[d.getDay()];
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+    });
+  }
+
+  /* ---------- card banner art ---------- */
+  function bannerSVG(id){
+    if (id === 'hyundai') return HYUNDAI_ART;
+    if (id === 'samsung') return SAMSUNG_ART;
+    if (id === 'shinhan') return SHINHAN_ART;
+    return WOORI_ART;
+  }
+
+  var HYUNDAI_ART = [
+    '<svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
+      '<rect width="200" height="104" fill="url(#gMint)"/>',
+      '<g stroke="#CFEBDD" stroke-width="6" opacity=".45"><path d="M0 18h200M0 62h200M0 106h200M18 0v104M66 0v104M114 0v104M162 0v104"/></g>',
+      '<ellipse cx="100" cy="106" rx="126" ry="26" fill="#D8F0E4"/>',
+      '<path d="M26 28l1.6 4.2 4.2 1.6-4.2 1.6L26 39.6l-1.6-4.2L20.2 33.8l4.2-1.6z" fill="#FFFDF6" opacity=".95"/>',
+      '<path d="M172 20l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z" fill="#FFFDF6" opacity=".95"/>',
+      '<g stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">',
+        '<circle cx="85" cy="41" r="6" fill="#FFF0DC"/>',
+        '<circle cx="115" cy="41" r="6" fill="#FFF0DC"/>',
+        '<circle cx="85" cy="41" r="2.6" fill="#F7C3CF" stroke="none"/>',
+        '<circle cx="115" cy="41" r="2.6" fill="#F7C3CF" stroke="none"/>',
+        '<ellipse cx="100" cy="51" rx="20" ry="18" fill="#FFF9EE"/>',
+        '<ellipse cx="93" cy="50" rx="2.2" ry="2.9" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="107" cy="50" rx="2.2" ry="2.9" fill="#4A3038" stroke="none"/>',
+        '<circle cx="92.2" cy="48.8" r=".9" fill="#fff" stroke="none"/>',
+        '<circle cx="106.2" cy="48.8" r=".9" fill="#fff" stroke="none"/>',
+        '<ellipse cx="86" cy="57" rx="4" ry="2.4" fill="#F8AFC0" stroke="none" opacity=".65"/>',
+        '<ellipse cx="114" cy="57" rx="4" ry="2.4" fill="#F8AFC0" stroke="none" opacity=".65"/>',
+        '<path d="M99 54.5h2l-1 1.6z" fill="#E98BA1" stroke="none"/>',
+        '<path d="M96.5 58q1.4 1.6 2.8 0M101.7 58q1.4 1.6 2.8 0" fill="none" stroke-width="1.1"/>',
+      '</g>',
+      '<path d="M61 66h78l-7 27c-.4 2-1.8 3-3.8 3H71.8c-2 0-3.4-1-3.8-3z" fill="#F4D9B8" stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round"/>',
+      '<g stroke="#DCB183" stroke-width="1.2" opacity=".85"><path d="M64 76h73M66 85h69M69 94h63"/><path d="M84 66l-3 30M100 66v30M116 66l3 30"/></g>',
+      '<rect x="58" y="61" width="84" height="10" rx="5" fill="#EAC49B" stroke="#6D4E58" stroke-width="1.5"/>',
+      '<ellipse cx="85" cy="63" rx="7" ry="4.6" fill="#FFF9EE" stroke="#6D4E58" stroke-width="1.4"/>',
+      '<ellipse cx="115" cy="63" rx="7" ry="4.6" fill="#FFF9EE" stroke="#6D4E58" stroke-width="1.4"/>',
+      '<g stroke="#6D4E58" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">',
+        '<path d="M58 56c-3 5-5 10-4 13 3 2 6 1 8-1 1-4 0-9-1-12z" fill="#F7A96D"/>',
+        '<path d="M59 54c-1-5 0-8 2-9M60 55c2-4 5-5 7-4M59 54c-4-2-6-1-7 1" fill="none" stroke="#7FBF9B" stroke-width="1.8"/>',
+        '<path d="M143 60c3 4 4 10 3 13-3 1-6 0-8-3 0-3 0-8 1-10z" fill="#F7A96D"/>',
+        '<path d="M144 58c1-4 3-6 5-6M145 59c3-2 6-2 7 0" fill="none" stroke="#7FBF9B" stroke-width="1.8"/>',
+      '</g>',
+    '</svg>'
+  ].join('');
+
+  var SAMSUNG_ART = [
+    '<svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
+      '<rect width="200" height="104" fill="url(#gButter)"/>',
+      '<circle cx="170" cy="20" r="12" fill="#FFE3A6"/>',
+      '<circle cx="170" cy="20" r="17" fill="#FFE3A6" opacity=".25"/>',
+      '<path d="M0 80c30-14 58-14 88 0s68 10 112 0v24H0z" fill="#F9E9C8"/>',
+      '<path d="M0 92c34-8 62-8 96 0s70 6 104 0v12H0z" fill="#F4DFB4"/>',
+      '<path d="M2 16c42 12 86 12 128 3s54-6 68-2" fill="none" stroke="#E8C9A2" stroke-width="1.2"/>',
+      '<path d="M18 18l6 13 6-13z" fill="#F7B8C8"/>',
+      '<path d="M58 22l6 13 6-13z" fill="#B9E3CE"/>',
+      '<path d="M98 24l6 13 6-13z" fill="#B8D9F0"/>',
+      '<path d="M138 22l6 13 6-13z" fill="#F7B8C8"/>',
+      '<path d="M176 18l6 13 6-13z" fill="#F7D9A0"/>',
+      '<g stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">',
+        '<ellipse cx="78" cy="67" rx="14" ry="9.5" fill="#EBD3B6"/>',
+        '<ellipse cx="125" cy="67" rx="12" ry="8.5" fill="#FFFDF9"/>',
+        '<circle cx="66" cy="39" r="5.5" fill="#EBD3B6"/><circle cx="90" cy="39" r="5.5" fill="#EBD3B6"/>',
+        '<circle cx="66" cy="39" r="2.2" fill="#F3C6C9" stroke="none"/><circle cx="90" cy="39" r="2.2" fill="#F3C6C9" stroke="none"/>',
+        '<ellipse cx="78" cy="52" rx="17" ry="15.5" fill="#EBD3B6"/>',
+        '<ellipse cx="78" cy="59" rx="8.5" ry="6" fill="#FFF7EA" stroke="none"/>',
+        '<ellipse cx="72" cy="50" rx="2" ry="2.6" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="84" cy="50" rx="2" ry="2.6" fill="#4A3038" stroke="none"/>',
+        '<circle cx="71.3" cy="48.9" r=".8" fill="#fff" stroke="none"/>',
+        '<circle cx="83.3" cy="48.9" r=".8" fill="#fff" stroke="none"/>',
+        '<ellipse cx="78" cy="55" rx="2.2" ry="1.6" fill="#C98F63" stroke="none"/>',
+        '<path d="M78 56.6v2M75.8 59.4c.7 1 2 1 2.7 0M80.3 59.4c.7 1 2 1 2.7 0" fill="none" stroke-width="1"/>',
+        '<ellipse cx="66" cy="57" rx="3.6" ry="2.2" fill="#F6B3B9" stroke="none" opacity=".6"/>',
+        '<ellipse cx="90" cy="57" rx="3.6" ry="2.2" fill="#F6B3B9" stroke="none" opacity=".6"/>',
+        '<path d="M118 42c-3-16-2-24 1-24s5 8 6 22" fill="#FFFDF9"/>',
+        '<path d="M132 42c3-16 2-24-1-24s-5 8-6 22" fill="#FFFDF9"/>',
+        '<path d="M120 33c-1.5-8-1-12 .2-12s2 4 2.6 10" fill="#F8C6D4" stroke="none"/>',
+        '<path d="M130 33c1.5-8 1-12-.2-12s-2 4-2.6 10" fill="#F8C6D4" stroke="none"/>',
+        '<ellipse cx="125" cy="52" rx="14.5" ry="13.5" fill="#FFFDF9"/>',
+        '<path d="M119 50c1-2 2.6-2 3.6 0M127.4 50c1-2 2.6-2 3.6 0" fill="none" stroke-width="1.4"/>',
+        '<ellipse cx="125" cy="56" rx="1.8" ry="1.3" fill="#E98BA1" stroke="none"/>',
+        '<path d="M125 57.4v1.6M123.4 59.4c.6 1 1.6 1 2.2 0M126.4 59.4c.6 1 1.6 1 2.2 0" fill="none" stroke-width=".9"/>',
+        '<ellipse cx="114" cy="57" rx="3.2" ry="2" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<ellipse cx="136" cy="57" rx="3.2" ry="2" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+      '</g>',
+      '<rect x="46" y="72" width="108" height="24" rx="9" fill="#FBD9E3"/>',
+      '<g stroke="#FFF9FB" stroke-width="1.4" opacity=".85"><path d="M60 74v20M74 74v20M88 74v20M102 74v20M116 74v20M130 74v20M144 74v20"/><path d="M48 80h104M48 88h104"/></g>',
+      '<ellipse cx="100" cy="96" rx="16" ry="3.4" fill="#FFFDF8" stroke="#6D4E58" stroke-width="1.2"/>',
+      '<path d="M91 83h18v10.5c0 2.5-2 4.5-4.5 4.5h-9c-2.5 0-4.5-2-4.5-4.5z" fill="#FBE2B4" stroke="#6D4E58" stroke-width="1.4" stroke-linejoin="round"/>',
+      '<path d="M91 88h18" stroke="#FFF9EE" stroke-width="3"/>',
+      '<circle cx="100" cy="80.5" r="3.4" fill="#F2939F" stroke="#6D4E58" stroke-width="1"/>',
+      '<path d="M100 76c0-2 1-3 2-3" fill="none" stroke="#7FBF9B" stroke-width="1.4"/>',
+      '<path d="M110 38c1-2 3-2 4 0 1-2 3-2 4 0 0 3-4 5-4 5s-4-2-4-5z" fill="#F7B8C8"/>',
+    '</svg>'
+  ].join('');
+
+  var SHINHAN_ART = [
+    '<svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
+      '<rect width="200" height="104" fill="url(#gSky)"/>',
+      '<g fill="#FFFFFF" opacity=".9">',
+        '<ellipse cx="28" cy="22" rx="19" ry="8"/><ellipse cx="42" cy="17" rx="11" ry="6.5"/>',
+        '<ellipse cx="186" cy="14" rx="22" ry="8"/><ellipse cx="172" cy="17" rx="10" ry="6"/>',
+      '</g>',
+      '<ellipse cx="104" cy="100" rx="102" ry="14" fill="#D6ECF9"/>',
+      '<g stroke="#6D4E58" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">',
+        '<rect x="146" y="46" width="34" height="48" rx="6" fill="#CFE7F6"/>',
+        '<rect x="151" y="52" width="24" height="16" rx="3" fill="#FFFDF8"/>',
+        '<path d="M155 60h6M164 60h6M155 65h10" stroke="#A9CFE6" stroke-width="1.6"/>',
+        '<rect x="155" y="74" width="16" height="6" rx="3" fill="#B9DCF0"/>',
+        '<path d="M180 64c8 0 7 8 7 12v6" fill="none" stroke-width="2.6"/>',
+        '<rect x="181" y="82" width="9" height="12" rx="2.5" fill="#F6C6D4"/>',
+      '</g>',
+      '<g stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">',
+        '<path d="M66 58c-4-10-5-17-2-18 3-1 9 3 14 9" fill="#FFFDF9"/>',
+        '<path d="M102 58c4-10 5-17 2-18-3-1-9 3-14 9" fill="#FFFDF9"/>',
+        '<path d="M67 52c-2.4-6-3-10-1.8-10.5 1.2-.5 5 2 8.4 5.6" fill="#F8C6D4" stroke="none"/>',
+        '<path d="M101 52c2.4-6 3-10 1.8-10.5-1.2-.5-5 2-8.4 5.6" fill="#F8C6D4" stroke="none"/>',
+        '<ellipse cx="84" cy="60" rx="18" ry="17" fill="#FFFDF9"/>',
+        '<ellipse cx="77" cy="60" rx="2.3" ry="3" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="91" cy="60" rx="2.3" ry="3" fill="#4A3038" stroke="none"/>',
+        '<circle cx="76.2" cy="58.8" r=".9" fill="#fff" stroke="none"/>',
+        '<circle cx="90.2" cy="58.8" r=".9" fill="#fff" stroke="none"/>',
+        '<ellipse cx="70" cy="68" rx="4.4" ry="2.6" fill="#F8AFC0" stroke="none" opacity=".62"/>',
+        '<ellipse cx="98" cy="68" rx="4.4" ry="2.6" fill="#F8AFC0" stroke="none" opacity=".62"/>',
+        '<path d="M82.6 65.4h2.8L84 67.3z" fill="#E98BA1" stroke="none"/>',
+        '<path d="M81 69.6c.6 1.5 2 1.5 2.6 0M84.4 69.6c.6 1.5 2 1.5 2.6 0" fill="none" stroke-width="1.1"/>',
+        '<path d="M56 62l-7 1.6M56.4 68l-7-.8M112 62l7 1.6M111.6 68l7-.8" fill="none" stroke-width=".9" opacity=".45"/>',
+        '<path d="M67 78q17-7 34 0l3 18H64z" fill="#BFE0F4"/>',
+        '<path d="M70 80c9-3 19-3 28 0" fill="none" stroke="#9AC8E2" stroke-width="3"/>',
+        '<path d="M84 81v15" fill="none" stroke="#A5CBE2" stroke-width="1.4"/>',
+        '<circle cx="84" cy="86" r="1.6" fill="#8EBEDD" stroke="none"/>',
+        '<path d="M68 82c-5 1-8 4-8 8M100 82c5 1 8 4 8 8" fill="none" stroke-width="7" stroke="#BFE0F4"/>',
+        '<path d="M68 82c-5 1-8 4-8 8M100 82c5 1 8 4 8 8" fill="none" stroke-width="1.4"/>',
+        '<circle cx="84" cy="88" r="1.6" fill="#8EBEDD" stroke="none"/>',
+        '<circle cx="84" cy="93" r="1.6" fill="#8EBEDD" stroke="none"/>',
+        '<ellipse cx="59" cy="92" rx="6" ry="4" fill="#FFFDF9"/>',
+        '<ellipse cx="109" cy="92" rx="6" ry="4" fill="#FFFDF9"/>',
+      '</g>',
+      '<g stroke="#6D4E58" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">',
+        '<path d="M96 34c-6-4-10-2-10 2s5 5 9 2z" fill="#A9D3E9"/>',
+        '<path d="M98 34c6-4 10-2 10 2s-5 5-9 2z" fill="#A9D3E9"/>',
+        '<circle cx="97" cy="36" r="2.6" fill="#8FC4E0"/>',
+      '</g>',
+      '<g fill="#9CCDE9">',
+        '<path d="M120 68c0 3-2 5-4 5s-4-2-4-5 4-7 4-7 4 4 4 7z"/>',
+        '<path d="M134 82c0 2.4-1.6 4-3.2 4s-3.2-1.6-3.2-4 3.2-5.6 3.2-5.6 3.2 3.2 3.2 5.6z" opacity=".8"/>',
+        '<path d="M122 90c0 2-1.3 3.4-2.7 3.4S116.6 92 116.6 90s2.7-4.7 2.7-4.7 2.7 2.7 2.7 4.7z" opacity=".65"/>',
+      '</g>',
+      '<g fill="#FFF6D8"><path d="M36 78l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z"/><path d="M118 22l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/></g>',
+    '</svg>'
+  ].join('');
+
+  var WOORI_ART = [
+    '<svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">',
+      '<rect width="200" height="104" fill="url(#gLilac)"/>',
+      '<g fill="#FFF6CF">',
+        '<circle cx="30" cy="20" r="1.6"/><circle cx="62" cy="12" r="1.2"/><circle cx="118" cy="16" r="1.4"/><circle cx="152" cy="40" r="1.2"/><circle cx="24" cy="52" r="1.1"/><circle cx="182" cy="66" r="1.3"/>',
+        '<path d="M44 32l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/>',
+        '<path d="M176 14l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/>',
+      '</g>',
+      '<circle cx="168" cy="26" r="13" fill="#FBE7B2"/>',
+      '<circle cx="174" cy="22" r="12" fill="#F2EDFC"/>',
+      '<path d="M0 84c34-12 62-12 96-2s72 6 104-2v24H0z" fill="#E4DCF7"/>',
+      '<path d="M0 94c40-6 70-6 104 0s66 4 96 0v10H0z" fill="#DAD1F2"/>',
+      '<g stroke="#B7A9CE" stroke-width=".9" fill="none" opacity=".9">',
+        '<path d="M62 62c-2-12 0-22 0-28"/><path d="M100 58c-1-14 1-26 1-32"/><path d="M138 62c2-12 0-22 0-26"/>',
+      '</g>',
+      '<g fill="#FBE7B2" stroke="#E6CF95" stroke-width="1">',
+        '<path d="M62 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>',
+        '<path d="M101 10l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z"/>',
+        '<path d="M138 22l2.8 6.4 6.4 2.8-6.4 2.8-2.8 6.4-2.8-6.4-6.4-2.8 6.4-2.8z"/>',
+      '</g>',
+      '<g stroke="#6D4E58" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">',
+        '<circle cx="57" cy="63" r="4" fill="#EBD3B6"/><circle cx="67" cy="63" r="4" fill="#EBD3B6"/>',
+        '<ellipse cx="62" cy="69" rx="11.5" ry="10.5" fill="#EBD3B6"/>',
+        '<ellipse cx="58" cy="68" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="66" cy="68" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="62" cy="73" rx="5" ry="3.6" fill="#FFF7EA" stroke="none"/>',
+        '<ellipse cx="62" cy="71.6" rx="1.4" ry="1" fill="#C98F63" stroke="none"/>',
+        '<path d="M62 72.8v1.2M60.8 74.6c.5.8 1.4.8 1.9 0M62.6 74.6c.5.8 1.4.8 1.9 0" fill="none" stroke-width=".8"/>',
+        '<ellipse cx="53" cy="73" rx="2.4" ry="1.5" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<ellipse cx="71" cy="73" rx="2.4" ry="1.5" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<path d="M52 79c4-2 16-2 20 0l2 13H50z" fill="#F7D9E3"/>',
+        '<path d="M56 92v4M68 92v4" fill="none" stroke-width="2.4"/>',
+        '<ellipse cx="56" cy="97" rx="3.4" ry="2.2" fill="#FFFDF9"/>',
+        '<ellipse cx="68" cy="97" rx="3.4" ry="2.2" fill="#FFFDF9"/>',
+        '<path d="M95 59c-2-7-2-12 0-12s3 4 4 11" fill="#FFFDF9"/>',
+        '<path d="M105 59c2-7 2-12 0-12s-3 4-4 11" fill="#FFFDF9"/>',
+        '<ellipse cx="100" cy="66" rx="10.5" ry="10" fill="#FFFDF9"/>',
+        '<ellipse cx="96.6" cy="65.4" rx="1.4" ry="1.9" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="103.4" cy="65.4" rx="1.4" ry="1.9" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="91" cy="70" rx="2.2" ry="1.4" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<ellipse cx="109" cy="70" rx="2.2" ry="1.4" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<path d="M99.2 68.4h1.6l-.8 1.2z" fill="#E98BA1" stroke="none"/>',
+        '<path d="M98 70.8c.5.9 1.3.9 1.8 0M100.2 70.8c.5.9 1.3.9 1.8 0" fill="none" stroke-width=".8"/>',
+        '<path d="M91 76c3-1.6 15-1.6 18 0l1.6 12H89.4z" fill="#DFF0E6"/>',
+        '<path d="M94 88v4M106 88v4" fill="none" stroke-width="2.2"/>',
+        '<ellipse cx="94" cy="93" rx="3" ry="2" fill="#B9DCC9"/>',
+        '<ellipse cx="106" cy="93" rx="3" ry="2" fill="#B9DCC9"/>',
+        '<path d="M129 65c-2-5-1.6-9 .4-9 2 0 4.4 3.4 5.6 8.4z" fill="#FFFDF9"/>',
+        '<path d="M147 65c2-5 1.6-9-.4-9-2 0-4.4 3.4-5.6 8.4z" fill="#FFFDF9"/>',
+        '<ellipse cx="138" cy="68" rx="11" ry="10" fill="#FFFDF9"/>',
+        '<ellipse cx="134.6" cy="67.4" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="141.4" cy="67.4" rx="1.5" ry="2" fill="#4A3038" stroke="none"/>',
+        '<ellipse cx="129" cy="72" rx="2.3" ry="1.4" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<ellipse cx="147" cy="72" rx="2.3" ry="1.4" fill="#F8AFC0" stroke="none" opacity=".6"/>',
+        '<path d="M137.2 70.4h1.6l-.8 1.2z" fill="#E98BA1" stroke="none"/>',
+        '<path d="M136 72.8c.5.9 1.3.9 1.8 0M138.2 72.8c.5.9 1.3.9 1.8 0" fill="none" stroke-width=".8"/>',
+        '<path d="M128 78c3-1.6 17-1.6 20 0l1.6 13H126.4z" fill="#DDE6F8"/>',
+        '<path d="M131 91v3.4M145 91v3.4" fill="none" stroke-width="2.2"/>',
+        '<ellipse cx="131" cy="95.4" rx="3" ry="2" fill="#FFFDF9"/>',
+        '<ellipse cx="145" cy="95.4" rx="3" ry="2" fill="#FFFDF9"/>',
+      '</g>',
+    '</svg>'
+  ].join('');
+
+  /* ---------- render ---------- */
+  function renderSummary(){
+    var spent = 0, benefitMoney = 0, left = 0, notes = [];
+    CARDS.forEach(function(c){
+      var s = spentOf(c.id);
+      spent += s;
+      if (c.kind !== 'M') benefitMoney += benefitOf(c);
+      if (s < c.target) left += 1;
+      notes.push(noteLabel(c));
+    });
+    document.getElementById('sumSpent').textContent = won(spent) + '원';
+    document.getElementById('sumBenefit').textContent = won(benefitMoney) + '원';
+    document.getElementById('sumLeft').textContent = left + '개';
+    document.getElementById('sumNote').textContent = notes.join(' · ');
+  }
+
+  function renderGuide(){
+    var missing = [];
+    CARDS.forEach(function(c){
+      var rem = Math.max(0, c.target - spentOf(c.id));
+      if (rem > 0) missing.push(c.brand + '카드가 <b>' + won(rem) + '원</b>');
+    });
+    var el = document.getElementById('guideText');
+    if (!missing.length) {
+      el.innerHTML = '이번 달 실적 미션을 <b>모두 채웠어요</b>! 남은 건 혜택 챙기기뿐이에요.';
+    } else {
+      el.innerHTML = missing.join(' · ') + ' 더 필요해요.';
+    }
+  }
+
+  function cardHTML(c){
+    var spent = spentOf(c.id);
+    var pct = c.target > 0 ? Math.min(100, Math.round(spent / c.target * 100)) : 0;
+    var badge = spent === 0 ? ('D-' + daysLeft()) : (pct + '%');
+    var rem = Math.max(0, c.target - spent);
+    return '<article class="card ' + c.theme + '">' +
+      '<div class="banner">' + bannerSVG(c.id) + '<span class="badge">' + badge + '</span></div>' +
+      '<div class="cbody">' +
+        '<div class="cname"><i class="dot ' + c.theme + '"></i>' + esc(c.name) + '</div>' +
+        '<div class="camount">' + won(spent) + '원 <span>/ ' + targetLabel(c.target) + '</span></div>' +
+        '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(c.name) + ' 달성률"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="cfoot"><span>' + esc(c.rateLabel) + '</span><b>' + benefitLabel(c) + '</b></div>' +
+        '<div class="crem">' + (rem > 0 ? won(rem) + '원 남음' : '목표 달성!') + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderBoard(){
+    var list = activeTab === 'all' ? CARDS : CARDS.filter(function(c){ return c.id === activeTab; });
+    board.innerHTML = list.map(cardHTML).join('');
+  }
+
+  function renderRecords(){
+    var sorted = records.slice().sort(function(a, b){
+      if (a.date === b.date) return 0;
+      return a.date < b.date ? 1 : -1;
+    });
+    recCount.textContent = sorted.length + '건';
+    if (!sorted.length) {
+      recList.innerHTML = '<li class="empty">' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FFF1F6"/>' +
+        '<g stroke="#6D4E58" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M18 30c-3-8-3-13-1-14s9 3 14 8" fill="#FFFDF9"/><path d="M46 30c3-8 3-13 1-14s-9 3-14 8" fill="#FFFDF9"/>' +
+        '<ellipse cx="32" cy="38" rx="18" ry="16.5" fill="#FFFDF9"/>' +
+        '<ellipse cx="25" cy="38" rx="2.2" ry="2.8" fill="#4A3038" stroke="none"/><ellipse cx="39" cy="38" rx="2.2" ry="2.8" fill="#4A3038" stroke="none"/>' +
+        '<ellipse cx="19.5" cy="45" rx="4" ry="2.4" fill="#F6A8BC" stroke="none" opacity=".65"/><ellipse cx="44.5" cy="45" rx="4" ry="2.4" fill="#F6A8BC" stroke="none" opacity=".65"/>' +
+        '<path d="M30.6 42h2.8L32 44z" fill="#E98BA1" stroke="none"/>' +
+        '<path d="M29 45.4c.6 1.5 2 1.5 2.6 0M33.4 45.4c.6 1.5 2 1.5 2.6 0" fill="none" stroke-width="1.1"/>' +
+        '</g></svg>' +
+        '아직 기록이 없어요.<br>+ 기록으로 첫 지출을 남겨보세요.' +
+      '</li>';
+      return;
+    }
+    recList.innerHTML = sorted.map(function(r){
+      var c = cardById(r.cardId);
+      return '<li class="rec" data-id="' + esc(r.id) + '">' +
+        '<div class="recDate">' + esc(r.date.slice(5).replace('-', '.')) + '<br>' + weekday(r.date) + '</div>' +
+        '<div class="recMain"><b>' + esc(r.memo || c.brand + ' 카드') + '</b><span>' + esc(c.name) + '</span></div>' +
+        '<div class="recAmt">' + won(r.amount) + '원</div>' +
+        '<button class="recDel" type="button" aria-label="' + esc((r.memo || c.brand) + ' ' + won(r.amount) + '원 기록 삭제') + '" data-del="' + esc(r.id) + '">×</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function renderAll(){
+    renderSummary();
+    renderGuide();
+    if (activeTab === 'record') renderRecords();
+    else renderBoard();
+  }
+
+  /* ---------- tabs ---------- */
+  tabsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.tab');
+    if (!btn) return;
+    setTab(btn.getAttribute('data-tab'));
+  });
+
+  function setTab(tab){
+    activeTab = tab;
+    var tabs = tabsEl.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === tab);
+    var isRec = tab === 'record';
+    board.hidden = isRec;
+    recordsEl.hidden = !isRec;
+    board.classList.toggle('single', !isRec && tab !== 'all');
+    if (isRec) renderRecords(); else renderBoard();
+    if (!isRec && tab !== 'all') selectedCard = tab;
+  }
+
+  /* ---------- modal helpers ---------- */
+  function openModal(el){
+    lastFocused = document.activeElement;
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(el){
+    el.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    lastFocused = null;
+  }
+  function anyModalOpen(){
+    return !addModal.hidden || !resetModal.hidden;
+  }
+
+  /* ---------- add modal ---------- */
+  function buildChips(){
+    cardChips.innerHTML = CARDS.map(function(c){
+      return '<button type="button" class="chip' + (c.id === selectedCard ? ' on' : '') + '" data-card="' + c.id + '">' +
+        '<i class="dot ' + c.theme + '"></i>' + c.brand + '</button>';
+    }).join('');
+  }
+  cardChips.addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    selectedCard = chip.getAttribute('data-card');
+    var chips = cardChips.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === chip);
+  });
+
+  document.getElementById('openAdd').addEventListener('click', function(){
+    if (activeTab !== 'all' && activeTab !== 'record') selectedCard = activeTab;
+    buildChips();
+    addErr.textContent = '';
+    addForm.reset();
+    dateInput.value = monthDefaultDate();
+    openModal(addModal);
+    setTimeout(function(){ amountInput.focus(); }, 120);
+  });
+
+  addForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var digits = String(amountInput.value).replace(/[^0-9]/g, '');
+    var amount = Number(digits);
+    if (!digits || !amount) {
+      addErr.textContent = '금액을 숫자로 입력해 주세요.';
+      amountInput.focus();
+      return;
+    }
+    if (amount > 100000000) {
+      addErr.textContent = '1억 원 이하로 입력해 주세요.';
+      amountInput.focus();
+      return;
+    }
+    var card = cardById(selectedCard);
+    var date = dateInput.value || monthDefaultDate();
+    if (date < '2026-12-01' || date > '2026-12-31') date = monthDefaultDate();
+    records.push({
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      cardId: card.id,
+      amount: amount,
+      memo: memoInput.value.trim(),
+      date: date
+    });
+    saveRecords();
+    addErr.textContent = '';
+    closeModal(addModal);
+    renderAll();
+    showToast(won(amount) + '원 기록을 추가했어요');
+  });
+
+  /* ---------- delete / undo ---------- */
+  recList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-del');
+    var idx = -1;
+    for (var i = 0; i < records.length; i++) if (records[i].id === id) { idx = i; break; }
+    if (idx < 0) return;
+    var removed = records.splice(idx, 1)[0];
+    lastDeleted = { record: removed, index: idx };
+    saveRecords();
+    renderRecords();
+    renderSummary();
+    renderGuide();
+    showToast('기록을 삭제했어요', true);
+  });
+
+  toastUndo.addEventListener('click', function(){
+    if (!lastDeleted) return;
+    records.splice(Math.min(lastDeleted.index, records.length), 0, lastDeleted.record);
+    lastDeleted = null;
+    saveRecords();
+    renderRecords();
+    renderSummary();
+    renderGuide();
+    hideToast();
+    showToast('기록을 되돌렸어요');
+  });
+
+  function showToast(msg, undoable){
+    toastMsg.textContent = msg;
+    toastUndo.hidden = !undoable;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.hidden = true;
+      lastDeleted = null;
+    }, undoable ? 5200 : 2600);
+  }
+  function hideToast(){
+    clearTimeout(toastTimer);
+    toast.hidden = true;
+  }
+
+  /* ---------- reset ---------- */
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    openModal(resetModal);
+  });
+  document.getElementById('confirmReset').addEventListener('click', function(){
+    records = cloneDefaults();
+    lastDeleted = null;
+    saveRecords();
+    closeModal(resetModal);
+    renderAll();
+    showToast('데모 기록으로 초기화했어요');
+  });
+
+  /* ---------- close handlers ---------- */
+  document.addEventListener('click', function(e){
+    var closer = e.target.closest('[data-close]');
+    if (closer) {
+      var m = document.getElementById(closer.getAttribute('data-close'));
+      if (m) closeModal(m);
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('backdrop')) closeModal(e.target);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && anyModalOpen()) {
+      if (!addModal.hidden) closeModal(addModal);
+      if (!resetModal.hidden) closeModal(resetModal);
+    }
+  });
+
+  /* ---------- boot ---------- */
+  dateInput.value = monthDefaultDate();
+  buildChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
