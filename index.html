@@ -453,8 +453,8 @@
       <button data-room="office" aria-label="비서실 — 정기 루틴 5종 열기">
         <b><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l2.9 1.8"/></svg></span>5종</b><span>정기 루틴 가동</span>
       </button>
-      <button data-room="office" aria-label="비서실 — 골든블루 발대식 확인">
-        <b><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 1 0-12 0c0 5-1.8 6.2-1.8 6.2h15.6S18 13.4 18 8.4z"/><path d="M10.2 18.2a2 2 0 0 0 3.6 0"/></svg></span>오늘</b><span>골든블루 발대식 · 12/15</span>
+      <button data-room="office" aria-label="비서실 — 기픈샘 일정 확인">
+        <b><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 1 0-12 0c0 5-1.8 6.2-1.8 6.2h15.6S18 13.4 18 8.4z"/><path d="M10.2 18.2a2 2 0 0 0 3.6 0"/></svg></span>12/15</b><span>기픈샘 날인 일정</span>
       </button>
       <button data-room="office" aria-label="비서실 — 저축 현황 열기">
         <b><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.6" width="17.2" height="16.8" rx="2.8"/><circle cx="11" cy="12" r="3.9"/><path d="M11 8.1V9.3M11 14.7v1.2M7.1 12h1.2M13.7 12h1.2M17.9 9.6v4.8"/></svg></span>608,800</b><span>남은 입금 예정 · 12월</span>
@@ -737,13 +737,13 @@
       bullets:["생성기 v3로 영상 배경까지 가능"]
     },
     {
-      id:"goldenblue", name:"골든블루", product:"새파란 녀석들 숏폼", status:"active", label:"오늘 발대식",
-      meta:"12/15(오늘) 발대식 · 2위 상금 30만 원 수령 · 잔여 96,270원",
+      id:"goldenblue", name:"골든블루", product:"새파란 녀석들 숏폼", status:"active", label:"상금 30만 입금 대기",
+      meta:"발대식 완료 · 2위 상금 30만 원 입금 대기 · 잔여 96,270원",
       tag:"PROJECT", sub:"숏폼 크리에이터 프로젝트 '새파란 녀석들'",
-      foot:"2위 상금 <b>30만 원</b>은 이미 받았고, 발대식이 <b>오늘 12/15(화)</b>이에요. 상금은 공식 발표 기준 총 500만 원 규모, 세부 시상 내역은 비공개입니다.",
+      foot:"발대식은 끝났고, 2위 상금 <b>30만 원</b> 입금 대기가 남아 있어요. 상금은 공식 발표 기준 총 500만 원 규모, 세부 시상 내역은 비공개입니다.",
       rows:[
-        ["일정","<b>2026-12-15 (화)</b> 발대식 · <b>오늘</b>"],
-        ["상금","2위 <b>300,000원</b> 수령 (12/5) · 302호 적금에 3만 원 배분"],
+        ["진행","발대식 <b>완료</b>"],
+        ["상금","2위 <b>300,000원</b> 입금 대기"],
         ["잔여","<b>96,270원</b> · 사용·배분 미확인"],
         ["안내","공식 발표는 <b>총 500만 원 규모</b> + 미션별 리워드 · 등수별 금액은 비공개"],
         ["상태","수상 후기·세부 상 이름은 검색해도 공개된 글이 없음 (12/2 확인)"]
@@ -805,7 +805,6 @@
     "온작 33만 원, 12/11에 들어와서 정산 끝났어요!",
     "남은 입금 예정은 608,800원 — 골든블루 30만 원, K-패스 18,700원, 12월 메이트 290,100원이에요.",
     "쿠첸 3차 릴스는 12/13에 올라갔고, 맘이베베 카페 후기만 확인하면 끝나요!",
-    "골든블루 발대식이 오늘(12/15 화)이에요!",
     "기픈샘 홍게간장 1/15 업로드·오늘(12/15) 계약서 날인 일정이 왔어요.",
     "위드웰 윤지양 담당자 답장 초안 준비됐어요 — 보내기만 하면 돼요.",
     "라이트밸런스는 탑뷰 거치대로 바꾸는 문의 DM 초안이 준비돼 있어요.",
@@ -949,7 +948,6 @@
     { text:"기픈샘 회신 — 6개월 5만 원 역제안 수락 여부 답장 (12/15 날인 일정)", done:false },
     { text:"건강보험료 22,600원 내역 낮에 확인", done:false },
     { text:"컬리 업로드 준비 (12/18~24)", done:false },
-    { text:"골든블루 발대식 챙기기 (12/15 화 · 오늘)", done:false },
     { text:"시오콘부 유부초밥 블로그 검수 · 릴스 제작", done:false }
   ];
   var todos = [];
@@ -1076,7 +1074,7 @@
     return tabsHTML([
       { key:"routine", label:"정기 루틴", body:
         sec("오늘(12/15 화) 예정",
-          '<div class="statline"><span>🥃 골든블루 발대식 (오늘)</span><span>📝 기픈샘 홍게간장 계약서 날인 일정 · 6개월 5만 원 답장 결정</span><span>🍣 시오콘부 유부초밥 블로그 검수 · 릴스</span><span>📷 쿠첸 맘이베베 카페 후기 업로드 확인 (12/13 마감)</span><span>🎬 온작 릴스 업로드 확인 (12/12 기한 지남)</span><span>🍳 마이어 팬 물세척 컷 → 블로그 초안</span><span>📤 위드웰 윤지양 담당자 답장</span><span>💡 라이트밸런스 거치대 변경 DM</span><span>🏥 건강보험료 22,600원 내역 확인</span></div>', "9건") +
+          '<div class="statline"><span>📝 기픈샘 홍게간장 계약서 날인 일정 · 6개월 5만 원 답장 결정</span><span>🍣 시오콘부 유부초밥 블로그 검수 · 릴스</span><span>📷 쿠첸 맘이베베 카페 후기 업로드 확인 (12/13 마감)</span><span>🎬 온작 릴스 업로드 확인 (12/12 기한 지남)</span><span>🍳 마이어 팬 물세척 컷 → 블로그 초안</span><span>📤 위드웰 윤지양 담당자 답장</span><span>💡 라이트밸런스 거치대 변경 DM</span><span>🏥 건강보험료 22,600원 내역 확인</span></div>', "8건") +
         sec("다가오는 마감",
           '<div class="statline"><span>🎬 12/18~24 컬리 업로드 · D-3</span><span>🏦 12/19(토) K-패스 18,700원 입금 · D-4 · 실제 12/18(금) 가능성</span><span>💰 12/30 네이버 메이트 12월분 290,100원 · D-15</span><span>💳 12/31 동두천시 생리용품 지원금 소멸 · D-16</span></div>', "4건") +
         sec("어머님 선물 후보 (직화 압력밥솥)",
